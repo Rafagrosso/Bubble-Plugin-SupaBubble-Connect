@@ -17,6 +17,14 @@
             "optional": true,
             "rank": 1,
             "value": "text"
+        },
+        "ABw": {
+            "caption": "Imagem Perfil",
+            "editor": "DynamicValue",
+            "name": "profile_image_url",
+            "optional": true,
+            "rank": 2,
+            "value": "text"
         }
     },
     "type": "client_side"

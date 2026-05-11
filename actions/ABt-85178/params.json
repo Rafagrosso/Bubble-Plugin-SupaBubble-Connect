@@ -1,6 +1,6 @@
 {
     "category": "data (things)",
-    "display": "Sign-in with Google - Supabase",
+    "display": "Sign-up with Google - Supabase",
     "fields": {
         "ABu": {
             "caption": "Redirect URL",

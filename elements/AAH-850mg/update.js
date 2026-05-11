@@ -5,6 +5,9 @@ function(instance, properties, context) {
 
   window.APP = window.APP || {};
 
+  window.__SUPABASE_AUTH_PLUGIN__ =
+    window.__SUPABASE_AUTH_PLUGIN__ || {};
+
   const PROJECT_ID =
     context.keys["Project ID"] ||
     context.keys["Project ID - dev."];
@@ -30,6 +33,7 @@ function(instance, properties, context) {
     instance.publishState("email", "");
     instance.publishState("telefone", "");
     instance.publishState("nome", "Sem Nome");
+    instance.publishState("profile_image_url", "");
   }
 
   function redirectLoggedOut() {
@@ -38,7 +42,17 @@ function(instance, properties, context) {
     var targetUrl = REDIRECT_LOGGED_OUT;
 
     if (window.location.href !== targetUrl && window.location.pathname !== targetUrl) {
-      window.location.href = targetUrl;
+      window.location.replace(targetUrl);
+    }
+  }
+
+  function cleanOAuthUrl() {
+    if (window.location.hash && window.location.hash.includes("access_token")) {
+      window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname + window.location.search
+      );
     }
   }
 
@@ -61,6 +75,8 @@ function(instance, properties, context) {
         return;
       }
 
+      cleanOAuthUrl();
+
       const user = session.user;
       const metadata = user.user_metadata || {};
 
@@ -77,6 +93,14 @@ function(instance, properties, context) {
         metadata.mobile ||
         "";
 
+      const profileImageUrl =
+        metadata.avatar_url ||
+        metadata.picture ||
+        metadata.profile_image_url ||
+        metadata.photo_url ||
+        metadata.image ||
+        "";
+
       instance.publishState("is_logged_in", true);
       instance.publishState("auth_status", "logged_in");
       instance.publishState("access_token", session.access_token || "");
@@ -85,6 +109,7 @@ function(instance, properties, context) {
       instance.publishState("email", user.email || "");
       instance.publishState("telefone", telefone);
       instance.publishState("nome", nome);
+      instance.publishState("profile_image_url", profileImageUrl);
 
     } catch(e) {
       instance.publishState("auth_status", "error");

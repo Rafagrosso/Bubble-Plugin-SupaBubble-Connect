@@ -107,6 +107,14 @@
             },
             "name": "telefone",
             "value": "text"
+        },
+        "ABv": {
+            "caption": "profile_image_url",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "profile_image_url",
+            "value": "text"
         }
     }
 }

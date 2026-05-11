@@ -13,4 +13,5 @@ function(instance, context) {
   instance.publishState("email", "");
   instance.publishState("telefone", "");
   instance.publishState("nome", "Sem Nome");
+  instance.publishState("profile_image_url", "https://9a110ffb3215b92bf952624b5c975e2f.cdn.bubble.io/f1778532769206x387457561949613000/219eaea67aafa864db091919ce3f5d82.jpg");  
 }
