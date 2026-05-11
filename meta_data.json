@@ -1,0 +1,12 @@
+{
+    "categories": {
+        "0": "data (things)"
+    },
+    "data_tracked": false,
+    "description": "Conecte seu app Bubble ao Supabase de forma simples e rápida. Use autenticação, busque dados, insira registros, atualize informações e exclua itens diretamente do seu workflow.",
+    "image": "//meta-q.cdn.bubble.io/f1778439134855x818616140302248300/ig_022e1d502757113c016a00d398f5988194bf0c0a64b896483d.png",
+    "license": "open_source",
+    "name": "SupaBubble Connect",
+    "platforms_new": "both",
+    "plugin_instructions": "1. Adicione o plugin ao seu app Bubble.\n2. Configure a URL do seu projeto Supabase (c/ Project ID) e a API Key.\n3. Use as ações do plugin nos workflows do Bubble para fazer login/autenticação, buscar, inserir, atualizar ou deletar dados."
+}

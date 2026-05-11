@@ -1,0 +1,14 @@
+{
+    "category": "data (things)",
+    "display": "Sign-in with Google - Supabase",
+    "fields": {
+        "ABu": {
+            "caption": "Redirect URL",
+            "editor": "DynamicValue",
+            "name": "redirect_url",
+            "rank": 0,
+            "value": "text"
+        }
+    },
+    "type": "client_side"
+}

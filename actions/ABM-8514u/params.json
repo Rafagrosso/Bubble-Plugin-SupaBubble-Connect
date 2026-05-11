@@ -1,0 +1,47 @@
+{
+    "category": "data (things)",
+    "display": "Update Row - Supabase",
+    "fields": {
+        "ABJ": {
+            "caption": "table_name",
+            "doc": "Nome da tabela",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "ABK": {
+            "caption": "data_json",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "data_json",
+            "rank": 3,
+            "value": "text"
+        },
+        "ABL": {
+            "caption": "Mostrar popup de erro?",
+            "default_val": true,
+            "doc": "Mostrar popup de erro?",
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 4
+        },
+        "ABN": {
+            "caption": "match_column",
+            "doc": "é qual coluna o Supabase vai usar para encontrar a linha que você quer atualizar.",
+            "editor": "DynamicValue",
+            "name": "match_column",
+            "rank": 1,
+            "value": "text"
+        },
+        "ABO": {
+            "caption": "match_value",
+            "doc": "é o valor que essa coluna precisa ter.",
+            "editor": "DynamicValue",
+            "name": "match_value",
+            "rank": 2,
+            "value": "text"
+        }
+    },
+    "type": "client_side"
+}

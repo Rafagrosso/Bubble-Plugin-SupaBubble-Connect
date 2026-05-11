@@ -1,0 +1,23 @@
+{
+    "category": "data (things)",
+    "display": "Update User - Supabase",
+    "fields": {
+        "AAw": {
+            "caption": "Nome",
+            "editor": "DynamicValue",
+            "name": "name",
+            "optional": true,
+            "rank": 0,
+            "value": "text"
+        },
+        "AAx": {
+            "caption": "Telefone",
+            "editor": "DynamicValue",
+            "name": "phone",
+            "optional": true,
+            "rank": 1,
+            "value": "text"
+        }
+    },
+    "type": "client_side"
+}

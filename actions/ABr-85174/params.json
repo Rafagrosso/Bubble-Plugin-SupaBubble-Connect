@@ -1,0 +1,15 @@
+{
+    "category": "data (things)",
+    "display": "Login with Google - Supabase",
+    "fields": {
+        "ABs": {
+            "caption": "redirect_url",
+            "editor": "DynamicValue",
+            "name": "redirect_url",
+            "optional": true,
+            "rank": 0,
+            "value": "text"
+        }
+    },
+    "type": "client_side"
+}

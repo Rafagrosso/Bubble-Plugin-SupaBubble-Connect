@@ -1,0 +1,143 @@
+{
+    "add_is_visible": true,
+    "category": "visual elements",
+    "default_dim": {
+        "height": 10,
+        "width": 10
+    },
+    "display": "Get Row - Supabase",
+    "fields": {
+        "ABQ": {
+            "caption": "table_name",
+            "doc": "Nome da tabela no Supabase.",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "ABR": {
+            "caption": "select_columns",
+            "doc": "Quais colunas você quer buscar. Se deixar vazio, o código usa *, ou seja, todas.",
+            "editor": "DynamicValue",
+            "name": "select_columns",
+            "optional": true,
+            "rank": 1,
+            "value": "text"
+        },
+        "ABS": {
+            "caption": "filter_column",
+            "doc": "ome da coluna usada para filtrar os dados. Sozinha ela não faz nada; precisa também do filter_value.",
+            "editor": "DynamicValue",
+            "name": "filter_column",
+            "optional": true,
+            "rank": 2,
+            "value": "text"
+        },
+        "ABT": {
+            "caption": "filter_value",
+            "doc": "Valor que a coluna precisa ter.",
+            "editor": "DynamicValue",
+            "name": "filter_value",
+            "optional": true,
+            "rank": 3,
+            "value": "text"
+        },
+        "ABU": {
+            "caption": "order_column",
+            "doc": "Coluna usada para ordenar os resultados.",
+            "editor": "DynamicValue",
+            "name": "order_column",
+            "optional": true,
+            "rank": 4,
+            "value": "text"
+        },
+        "ABV": {
+            "caption": "ascending",
+            "default_val": true,
+            "doc": "Define a direção da ordenação.",
+            "editor": "DynamicValue",
+            "name": "ascending",
+            "rank": 5,
+            "value": "boolean"
+        },
+        "ABW": {
+            "caption": "limit",
+            "default_val": 100,
+            "doc": "Quantidade máxima de registros que a consulta deve trazer.",
+            "editor": "DynamicValue",
+            "name": "limit",
+            "optional": true,
+            "rank": 6,
+            "value": "number"
+        },
+        "ABX": {
+            "caption": "show_error_popup",
+            "default_val": false,
+            "doc": "Define se o plugin mostra um alerta quando houver erro. Se sim, Mostra popup se a tabela não existir, se a política RLS bloquear, ou se o Supabase não estiver inicializado. Se não, Não mostra popup. O erro fica no exposed state error_message.",
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 7
+        },
+        "ABY": {
+            "caption": "refresh_key",
+            "editor": "DynamicValue",
+            "name": "refresh_key",
+            "optional": true,
+            "rank": 8,
+            "value": "text"
+        }
+    },
+    "icon": "ion-search",
+    "platform_type": "web",
+    "states": {
+        "ABZ": {
+            "caption": "success",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "success",
+            "value": "text"
+        },
+        "ABa": {
+            "caption": "rows_json",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "rows_json",
+            "value": "text"
+        },
+        "ABb": {
+            "caption": "rows_json_list",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "rows_json_list",
+            "value": "text"
+        },
+        "ABc": {
+            "caption": "count",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "count",
+            "value": "number"
+        },
+        "ABd": {
+            "caption": "error_message",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "error_message",
+            "value": "text"
+        },
+        "ABe": {
+            "caption": "is_loading",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "is_loading",
+            "value": "boolean"
+        }
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "category": "data (things)",
+    "display": "Insert Row - Supabase",
+    "fields": {
+        "ABB": {
+            "caption": "table_name",
+            "doc": "Nome da tabela",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "ABC": {
+            "caption": "data_json",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "data_json",
+            "rank": 1,
+            "value": "text"
+        },
+        "ABD": {
+            "caption": "Mostrar popup de erro?",
+            "default_val": true,
+            "doc": "Mostrar popup de erro?",
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 2
+        }
+    },
+    "type": "client_side"
+}

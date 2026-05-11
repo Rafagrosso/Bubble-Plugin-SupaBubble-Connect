@@ -1,0 +1,112 @@
+{
+    "add_is_visible": true,
+    "category": "visual elements",
+    "default_dim": {
+        "height": 10,
+        "width": 10
+    },
+    "display": "Supabase Auth",
+    "fields": {
+        "AAa": {
+            "caption": "Habilitar redirecionamento",
+            "default_val": false,
+            "doc": "Quando marcado, redireciona o usuário para a URL informada caso ele não esteja autenticado.",
+            "editor": "Checkbox",
+            "name": "enable_redirect",
+            "rank": 0
+        },
+        "AAb": {
+            "caption": "URL",
+            "doc": "Página ou URL para onde o usuário será enviado quando não houver sessão ativa no Supabase.",
+            "editor": "DynamicValue",
+            "name": "redirect_logged_out",
+            "optional": true,
+            "rank": 1,
+            "value": "text"
+        }
+    },
+    "icon": "ion-android-exit",
+    "platform_type": "web",
+    "states": {
+        "AAL": {
+            "caption": "access_token",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "access_token",
+            "value": "text"
+        },
+        "AAN": {
+            "caption": "email",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "email",
+            "value": "text"
+        },
+        "AAO": {
+            "caption": "metadata.name",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "nome",
+            "value": "text"
+        },
+        "AAQ": {
+            "caption": "is_logged_in",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "is_logged_in",
+            "value": "boolean"
+        },
+        "AAR": {
+            "caption": "user_id",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "user_id",
+            "value": "text"
+        },
+        "AAS": {
+            "caption": "auth_status",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "auth_status",
+            "value": "text"
+        },
+        "AAT": {
+            "caption": "refresh_token",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "refresh_token",
+            "value": "text"
+        },
+        "AAU": {
+            "caption": "script_loaded ",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "script_loaded",
+            "value": "boolean"
+        },
+        "AAV": {
+            "caption": "script_status",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "script_status",
+            "value": "text"
+        },
+        "AAy": {
+            "caption": "metadata.phone",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "telefone",
+            "value": "text"
+        }
+    }
+}

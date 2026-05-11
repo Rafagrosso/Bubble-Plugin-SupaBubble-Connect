@@ -1,0 +1,48 @@
+{
+    "category": "data (things)",
+    "display": "Login - Supabase",
+    "fields": {
+        "AAi": {
+            "caption": "E-mail",
+            "doc": "Insira o email ou input emial. ",
+            "editor": "DynamicValue",
+            "name": "email",
+            "rank": 0,
+            "value": "text"
+        },
+        "AAj": {
+            "caption": "Senha (Password)",
+            "doc": "Insira a senha ou input senha.",
+            "editor": "DynamicValue",
+            "name": "password",
+            "rank": 1,
+            "value": "text"
+        },
+        "AAk": {
+            "caption": "Habilitar redirecionamento",
+            "default_val": false,
+            "doc": "Quando marcado, redireciona o usuário para a URL informada caso ele esteja autenticado.",
+            "editor": "Checkbox",
+            "name": "redirect_after_login",
+            "rank": 3
+        },
+        "AAm": {
+            "caption": "URL",
+            "doc": "Página ou URL para onde o usuário será enviado quando houver sessão ativa no Supabase.",
+            "editor": "DynamicValue",
+            "name": "redirect_url",
+            "optional": true,
+            "rank": 4,
+            "value": "text"
+        },
+        "ABq": {
+            "caption": "Exigir e-mail confirmado",
+            "default_val": false,
+            "doc": "Se marcado, usuário só permanece logado se o e-mail estiver confirmado.",
+            "editor": "Checkbox",
+            "name": "require_confirmed_email",
+            "rank": 2
+        }
+    },
+    "type": "client_side"
+}

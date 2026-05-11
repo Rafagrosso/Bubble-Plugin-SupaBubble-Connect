@@ -1,0 +1,24 @@
+{
+    "category": "data (things)",
+    "display": "Logout - Supabase",
+    "fields": {
+        "AAe": {
+            "caption": "Habilitar redirecionamento",
+            "default_val": false,
+            "doc": "Quando marcado, redireciona o usuário para a URL informada caso ele não esteja autenticado.",
+            "editor": "Checkbox",
+            "name": "checkbox",
+            "rank": 0
+        },
+        "AAg": {
+            "caption": "URL",
+            "doc": "Página ou URL para onde o usuário será enviado quando não houver sessão ativa no Supabase.",
+            "editor": "DynamicValue",
+            "name": "input",
+            "optional": true,
+            "rank": 1,
+            "value": "text"
+        }
+    },
+    "type": "client_side"
+}

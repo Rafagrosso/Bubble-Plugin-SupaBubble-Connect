@@ -1,0 +1,56 @@
+{
+    "category": "data (things)",
+    "display": "Sign-in - Supabase",
+    "fields": {
+        "AAn": {
+            "caption": "E-mail",
+            "doc": "Insira o email ou input emial. ",
+            "editor": "DynamicValue",
+            "name": "email",
+            "rank": 1,
+            "value": "text"
+        },
+        "AAo": {
+            "caption": "Senha (Password)",
+            "doc": "Insira a senha ou input senha. (Mínimo de 6 caracteres)",
+            "editor": "DynamicValue",
+            "name": "password",
+            "rank": 2,
+            "value": "text"
+        },
+        "AAp": {
+            "caption": "Habilitar redirecionamento",
+            "default_val": false,
+            "doc": "Quando marcado, redireciona o usuário para a URL informada.",
+            "editor": "Checkbox",
+            "name": "redirect_after_signup",
+            "rank": 4
+        },
+        "AAr": {
+            "caption": "URL",
+            "doc": "Página ou URL para onde o usuário será enviado quando cadastrar.",
+            "editor": "DynamicValue",
+            "name": "redirect_url",
+            "optional": true,
+            "rank": 5,
+            "value": "text"
+        },
+        "AAt": {
+            "caption": "Name",
+            "editor": "DynamicValue",
+            "name": "name",
+            "optional": true,
+            "rank": 0,
+            "value": "text"
+        },
+        "AAu": {
+            "caption": "phone",
+            "editor": "DynamicValue",
+            "name": "phone",
+            "optional": true,
+            "rank": 3,
+            "value": "text"
+        }
+    },
+    "type": "client_side"
+}
