@@ -1,0 +1,41 @@
+{
+    "caption": "Update Row",
+    "fields": {
+        "AFD": {
+            "caption": "table_name",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "AFE": {
+            "caption": "match_column",
+            "editor": "DynamicValue",
+            "name": "match_column",
+            "rank": 1,
+            "value": "text"
+        },
+        "AFF": {
+            "caption": "match_value",
+            "editor": "DynamicValue",
+            "name": "match_value",
+            "rank": 2,
+            "value": "text"
+        },
+        "AFG": {
+            "caption": "data_json",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "data_json",
+            "rank": 3,
+            "value": "text"
+        },
+        "AFH": {
+            "caption": "show_error_popup",
+            "default_val": true,
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 4
+        }
+    }
+}

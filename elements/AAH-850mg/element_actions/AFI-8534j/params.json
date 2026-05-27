@@ -1,0 +1,42 @@
+{
+    "caption": "Delete Row",
+    "fields": {
+        "AFJ": {
+            "caption": "table_name",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "AFK": {
+            "caption": "match_column",
+            "editor": "DynamicValue",
+            "name": "match_column",
+            "rank": 1,
+            "value": "text"
+        },
+        "AFL": {
+            "caption": "match_operator",
+            "default_val": "igual a",
+            "editor": "Dropdown",
+            "name": "match_operator",
+            "options": "igual a,contenha,diferente de",
+            "rank": 2
+        },
+        "AFM": {
+            "caption": "match_value",
+            "editor": "DynamicValue",
+            "long_text": false,
+            "name": "match_value",
+            "rank": 3,
+            "value": "text"
+        },
+        "AFN": {
+            "caption": "show_error_popup",
+            "default_val": true,
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 4
+        }
+    }
+}

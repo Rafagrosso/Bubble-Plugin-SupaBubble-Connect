@@ -1,0 +1,100 @@
+{
+    "category": "data (things)",
+    "display": "Delete Row - Supabase (SS)",
+    "fields": {
+        "ADQ": {
+            "caption": "table_name",
+            "doc": "Nome da tabela",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "ADS": {
+            "caption": "project_id_input",
+            "editor": "DynamicValue",
+            "name": "project_id_input",
+            "optional": true,
+            "rank": 5,
+            "value": "text"
+        },
+        "ADT": {
+            "caption": "api_key_input",
+            "doc": "service role key or anon key.",
+            "editor": "DynamicValue",
+            "name": "api_key_input",
+            "optional": true,
+            "rank": 6,
+            "value": "text"
+        },
+        "ADU": {
+            "caption": "access_token",
+            "doc": "se usar service role key nao é necessario preencer access_token",
+            "editor": "DynamicValue",
+            "name": "access_token",
+            "optional": true,
+            "rank": 7,
+            "value": "text"
+        },
+        "ADV": {
+            "caption": "return_row",
+            "default_val": false,
+            "editor": "Checkbox",
+            "name": "return_row",
+            "rank": 3
+        },
+        "ADW": {
+            "caption": "Key's or ID's",
+            "editor": "Label",
+            "name": "key",
+            "rank": 4
+        },
+        "ADX": {
+            "caption": "match_column",
+            "editor": "DynamicValue",
+            "name": "match_column",
+            "rank": 1,
+            "value": "text"
+        },
+        "ADY": {
+            "caption": "match_value",
+            "editor": "DynamicValue",
+            "name": "match_value",
+            "rank": 2,
+            "value": "text"
+        }
+    },
+    "return_value": {
+        "ADC": {
+            "caption": "success",
+            "name": "success",
+            "rank": 0,
+            "value": "boolean"
+        },
+        "ADD": {
+            "caption": "status",
+            "name": "status",
+            "rank": 1,
+            "value": "number"
+        },
+        "ADE": {
+            "caption": "data",
+            "name": "data",
+            "rank": 2,
+            "value": "text"
+        },
+        "AES": {
+            "caption": "error",
+            "name": "error",
+            "rank": 3,
+            "value": "text"
+        },
+        "AET": {
+            "caption": "error_type",
+            "name": "error_type",
+            "rank": 4,
+            "value": "text"
+        }
+    },
+    "type": "server_side"
+}

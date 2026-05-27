@@ -1,0 +1,49 @@
+{
+    "caption": "Login with Email User",
+    "fields": {
+        "AFQ": {
+            "caption": "E-mail",
+            "editor": "DynamicValue",
+            "name": "email",
+            "rank": 0,
+            "value": "text"
+        },
+        "AFR": {
+            "caption": "Senha (Password)",
+            "editor": "DynamicValue",
+            "name": "password",
+            "rank": 1,
+            "value": "text"
+        },
+        "AFS": {
+            "caption": "Exigir e-mail confirmado",
+            "default_val": false,
+            "doc": "Se marcado, usuário só permanece logado se o e-mail estiver confirmado.",
+            "editor": "Checkbox",
+            "name": "require_confirmed_email",
+            "rank": 2
+        },
+        "AFT": {
+            "caption": "Habilitar redirecionamento",
+            "default_val": false,
+            "doc": "Quando marcado, redireciona o usuário para a URL informada caso ele esteja autenticado.",
+            "editor": "Checkbox",
+            "name": "redirect_after_login",
+            "rank": 4
+        },
+        "AFU": {
+            "caption": "URL",
+            "doc": "Página ou URL para onde o usuário será enviado quando houver sessão ativa no Supabase.",
+            "editor": "DynamicValue",
+            "name": "redirect_url",
+            "rank": 5,
+            "value": "text"
+        },
+        "AFV": {
+            "caption": "Redirecionamento após login",
+            "editor": "Label",
+            "name": "redirecionamento",
+            "rank": 3
+        }
+    }
+}

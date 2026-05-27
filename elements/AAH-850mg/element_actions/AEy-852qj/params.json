@@ -1,0 +1,27 @@
+{
+    "caption": "Insert Row",
+    "fields": {
+        "AEz": {
+            "caption": "table_name",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "AFA": {
+            "caption": "data_json",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "data_json",
+            "rank": 1,
+            "value": "text"
+        },
+        "AFB": {
+            "caption": "show_error_popup",
+            "default_val": true,
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 2
+        }
+    }
+}

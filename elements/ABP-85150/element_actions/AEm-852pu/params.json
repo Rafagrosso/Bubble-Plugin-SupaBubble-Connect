@@ -1,46 +1,41 @@
 {
-    "category": "data (things)",
-    "display": "Delete Row - Supabase",
+    "caption": "Update Row",
     "fields": {
-        "ABi": {
+        "AEn": {
             "caption": "table_name",
             "editor": "DynamicValue",
             "name": "table_name",
-            "optional": false,
             "rank": 0,
             "value": "text"
         },
-        "ABj": {
+        "AEo": {
             "caption": "match_column",
             "editor": "DynamicValue",
             "name": "match_column",
-            "optional": false,
             "rank": 1,
             "value": "text"
         },
-        "ABk": {
+        "AEp": {
             "caption": "match_value",
             "editor": "DynamicValue",
             "name": "match_value",
+            "rank": 2,
+            "value": "text"
+        },
+        "AEq": {
+            "caption": "data_json",
+            "editor": "DynamicValue",
+            "name": "data_json",
             "optional": false,
             "rank": 3,
             "value": "text"
         },
-        "ABl": {
+        "AEr": {
             "caption": "show_error_popup",
             "default_val": true,
             "editor": "Checkbox",
             "name": "show_error_popup",
             "rank": 4
-        },
-        "ABo": {
-            "caption": "match_operator",
-            "default_val": "igual a",
-            "editor": "Dropdown",
-            "name": "match_operator",
-            "options": "igual a,contenha,diferente de",
-            "rank": 2
         }
-    },
-    "type": "client_side"
+    }
 }

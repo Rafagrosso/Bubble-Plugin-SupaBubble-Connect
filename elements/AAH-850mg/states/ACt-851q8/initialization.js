@@ -2,7 +2,4 @@ function(properties, context) {
 
 
 
-
-
-
 }

@@ -1,16 +1,14 @@
 {
-    "category": "data (things)",
-    "display": "Insert Row - Supabase",
+    "caption": "Insert Row",
     "fields": {
-        "ABB": {
+        "AEj": {
             "caption": "table_name",
-            "doc": "Nome da tabela",
             "editor": "DynamicValue",
             "name": "table_name",
             "rank": 0,
             "value": "text"
         },
-        "ABC": {
+        "AEk": {
             "caption": "data_json",
             "editor": "DynamicValue",
             "long_text": true,
@@ -18,14 +16,12 @@
             "rank": 1,
             "value": "text"
         },
-        "ABD": {
-            "caption": "Mostrar popup de erro?",
+        "AEl": {
+            "caption": "show_error_popup",
             "default_val": true,
-            "doc": "Mostrar popup de erro?",
             "editor": "Checkbox",
             "name": "show_error_popup",
             "rank": 2
         }
-    },
-    "type": "client_side"
+    }
 }

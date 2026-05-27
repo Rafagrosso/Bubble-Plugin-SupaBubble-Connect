@@ -8,7 +8,7 @@
     "display": "Get Row - Supabase",
     "fields": {
         "ABQ": {
-            "caption": "table_name",
+            "caption": "Nome da tablea",
             "doc": "Nome da tabela no Supabase.",
             "editor": "DynamicValue",
             "name": "table_name",
@@ -16,30 +16,13 @@
             "value": "text"
         },
         "ABR": {
-            "caption": "select_columns",
+            "caption": "Retornar colunas",
+            "default_val": "*",
             "doc": "Quais colunas você quer buscar. Se deixar vazio, o código usa *, ou seja, todas.",
             "editor": "DynamicValue",
             "name": "select_columns",
             "optional": true,
             "rank": 1,
-            "value": "text"
-        },
-        "ABS": {
-            "caption": "filter_column",
-            "doc": "ome da coluna usada para filtrar os dados. Sozinha ela não faz nada; precisa também do filter_value.",
-            "editor": "DynamicValue",
-            "name": "filter_column",
-            "optional": true,
-            "rank": 2,
-            "value": "text"
-        },
-        "ABT": {
-            "caption": "filter_value",
-            "doc": "Valor que a coluna precisa ter.",
-            "editor": "DynamicValue",
-            "name": "filter_value",
-            "optional": true,
-            "rank": 3,
             "value": "text"
         },
         "ABU": {
@@ -48,7 +31,7 @@
             "editor": "DynamicValue",
             "name": "order_column",
             "optional": true,
-            "rank": 4,
+            "rank": 5,
             "value": "text"
         },
         "ABV": {
@@ -57,7 +40,7 @@
             "doc": "Define a direção da ordenação.",
             "editor": "DynamicValue",
             "name": "ascending",
-            "rank": 5,
+            "rank": 6,
             "value": "boolean"
         },
         "ABW": {
@@ -67,24 +50,371 @@
             "editor": "DynamicValue",
             "name": "limit",
             "optional": true,
-            "rank": 6,
+            "rank": 7,
             "value": "number"
         },
         "ABX": {
-            "caption": "show_error_popup",
+            "caption": "Mostrar popup de erro?",
             "default_val": false,
             "doc": "Define se o plugin mostra um alerta quando houver erro. Se sim, Mostra popup se a tabela não existir, se a política RLS bloquear, ou se o Supabase não estiver inicializado. Se não, Não mostra popup. O erro fica no exposed state error_message.",
             "editor": "Checkbox",
             "name": "show_error_popup",
-            "rank": 7
+            "rank": 2
         },
         "ABY": {
-            "caption": "refresh_key",
+            "caption": "refresh_trigger",
+            "doc": "O refresh normalmente é usado para forçar o Bubble a rodar o GET novamente.",
             "editor": "DynamicValue",
             "name": "refresh_key",
             "optional": true,
-            "rank": 8,
+            "rank": 9,
             "value": "text"
+        },
+        "ACM": {
+            "caption": "Habilitar Realtime?",
+            "default_val": false,
+            "editor": "Checkbox",
+            "name": "enable_realtime",
+            "rank": 3
+        },
+        "ACN": {
+            "caption": "Usar operadores matemáticos nos resultados",
+            "editor": "Label",
+            "name": "operadores_matemáticos",
+            "rank": 34
+        },
+        "ACO": {
+            "caption": "sum_column_1",
+            "editor": "DynamicValue",
+            "name": "sum_column_1",
+            "optional": true,
+            "rank": 35,
+            "value": "text"
+        },
+        "ACP": {
+            "caption": "sum_column_2",
+            "editor": "DynamicValue",
+            "name": "sum_column_2",
+            "optional": true,
+            "rank": 36,
+            "value": "text"
+        },
+        "ACQ": {
+            "caption": "sum_column_3",
+            "editor": "DynamicValue",
+            "name": "sum_column_3",
+            "optional": true,
+            "rank": 37,
+            "value": "text"
+        },
+        "ACR": {
+            "caption": "media_column",
+            "editor": "DynamicValue",
+            "name": "media_column",
+            "optional": true,
+            "rank": 38,
+            "value": "text"
+        },
+        "ACS": {
+            "caption": "maximo_column",
+            "editor": "DynamicValue",
+            "name": "maximo_column",
+            "optional": true,
+            "rank": 39,
+            "value": "text"
+        },
+        "ACT": {
+            "caption": "minimo_column",
+            "editor": "DynamicValue",
+            "name": "minimo_column",
+            "optional": true,
+            "rank": 40,
+            "value": "text"
+        },
+        "ACa": {
+            "caption": "Configurar ordenação",
+            "editor": "Label",
+            "name": "ordenacao",
+            "rank": 4
+        },
+        "ACb": {
+            "caption": "Refresh",
+            "editor": "Label",
+            "name": "refresh",
+            "rank": 8
+        },
+        "ACc": {
+            "caption": "Filtros de Pesquisa",
+            "editor": "Label",
+            "name": "filtros_de_pesquisa",
+            "rank": 10
+        },
+        "ACd": {
+            "caption": "Coluna 1",
+            "editor": "DynamicValue",
+            "name": "filter_column1",
+            "optional": true,
+            "rank": 13,
+            "value": "text"
+        },
+        "ACe": {
+            "caption": "Operador 1",
+            "doc": " igual: filtra registros onde a coluna é exatamente igual ao valor informado.  diferente: filtra registros onde a coluna é diferente do valor informado.  maior que: filtra números ou datas maiores que o valor informado.  maior ou igual: filtra números ou datas maiores ou iguais ao valor informado.  menor que: filtra números ou datas menores que o valor informado.  menor ou igual: filtra números ou datas menores ou iguais ao valor informado.  parecido: faz busca textual com like, diferenciando maiúsculas e minúsculas. Use % como curinga, exemplo: %rafael%.  parecido sem diferenciar maiúsculas/minúsculas: faz busca textual com ilike, sem diferenciar maiúsculas e minúsculas. Use % como curinga, exemplo: %rafael%.  dentro de uma lista: filtra registros onde a coluna está dentro de uma lista de valores separados por vírgula. Exemplo: pago,pendente,cancelado.  é null / true / false: filtra valores especiais como null, true ou false.  entre: filtra valores dentro de um intervalo. Use valor inicial e valor final, exemplo: 10 e 50 ou 2026-05-01 e 2026-05-31.  após da data: filtra registros com data maior que a data informada. Exemplo: 2026-05-01.  antes da data: filtra registros com data menor que a data informada. Exemplo: 2026-05-31.",
+            "editor": "Dropdown",
+            "name": "filter_operator1",
+            "optional": true,
+            "options": "igual, diferente, maior que, maior ou igual, menor que, menor ou igual, parecido, parecido sem diferenciar maiúsculas/minúsculas, dentro de uma lista, é null / true / false, entre, após da data, antes da data",
+            "rank": 14
+        },
+        "ACf": {
+            "caption": "Valor 1",
+            "editor": "DynamicValue",
+            "name": "filter_value1",
+            "optional": true,
+            "rank": 15,
+            "value": "text"
+        },
+        "ACg": {
+            "caption": "Coluna 2",
+            "editor": "DynamicValue",
+            "name": "filter_column2",
+            "optional": true,
+            "rank": 16,
+            "value": "text"
+        },
+        "ACh": {
+            "caption": "Operador 2",
+            "doc": " igual: filtra registros onde a coluna é exatamente igual ao valor informado.  diferente: filtra registros onde a coluna é diferente do valor informado.  maior que: filtra números ou datas maiores que o valor informado.  maior ou igual: filtra números ou datas maiores ou iguais ao valor informado.  menor que: filtra números ou datas menores que o valor informado.  menor ou igual: filtra números ou datas menores ou iguais ao valor informado.  parecido: faz busca textual com like, diferenciando maiúsculas e minúsculas. Use % como curinga, exemplo: %rafael%.  parecido sem diferenciar maiúsculas/minúsculas: faz busca textual com ilike, sem diferenciar maiúsculas e minúsculas. Use % como curinga, exemplo: %rafael%.  dentro de uma lista: filtra registros onde a coluna está dentro de uma lista de valores separados por vírgula. Exemplo: pago,pendente,cancelado.  é null / true / false: filtra valores especiais como null, true ou false.  entre: filtra valores dentro de um intervalo. Use valor inicial e valor final, exemplo: 10 e 50 ou 2026-05-01 e 2026-05-31.  após da data: filtra registros com data maior que a data informada. Exemplo: 2026-05-01.  antes da data: filtra registros com data menor que a data informada. Exemplo: 2026-05-31.",
+            "editor": "Dropdown",
+            "name": "filter_operator2",
+            "optional": true,
+            "options": "igual, diferente, maior que, maior ou igual, menor que, menor ou igual, parecido, parecido sem diferenciar maiúsculas/minúsculas, dentro de uma lista, é null / true / false, entre, após da data, antes da data",
+            "rank": 17
+        },
+        "ACi": {
+            "caption": "Valor 2",
+            "editor": "DynamicValue",
+            "name": "filter_value2",
+            "optional": true,
+            "rank": 18,
+            "value": "text"
+        },
+        "ACj": {
+            "caption": "Coluna 3",
+            "editor": "DynamicValue",
+            "name": "filter_column3",
+            "optional": true,
+            "rank": 19,
+            "value": "text"
+        },
+        "ACk": {
+            "caption": "Operador 3",
+            "doc": " igual: filtra registros onde a coluna é exatamente igual ao valor informado.  diferente: filtra registros onde a coluna é diferente do valor informado.  maior que: filtra números ou datas maiores que o valor informado.  maior ou igual: filtra números ou datas maiores ou iguais ao valor informado.  menor que: filtra números ou datas menores que o valor informado.  menor ou igual: filtra números ou datas menores ou iguais ao valor informado.  parecido: faz busca textual com like, diferenciando maiúsculas e minúsculas. Use % como curinga, exemplo: %rafael%.  parecido sem diferenciar maiúsculas/minúsculas: faz busca textual com ilike, sem diferenciar maiúsculas e minúsculas. Use % como curinga, exemplo: %rafael%.  dentro de uma lista: filtra registros onde a coluna está dentro de uma lista de valores separados por vírgula. Exemplo: pago,pendente,cancelado.  é null / true / false: filtra valores especiais como null, true ou false.  entre: filtra valores dentro de um intervalo. Use valor inicial e valor final, exemplo: 10 e 50 ou 2026-05-01 e 2026-05-31.  após da data: filtra registros com data maior que a data informada. Exemplo: 2026-05-01.  antes da data: filtra registros com data menor que a data informada. Exemplo: 2026-05-31.",
+            "editor": "Dropdown",
+            "name": "filter_operator3",
+            "optional": true,
+            "options": "igual, diferente, maior que, maior ou igual, menor que, menor ou igual, parecido, parecido sem diferenciar maiúsculas/minúsculas, dentro de uma lista, é null / true / false, entre, após da data, antes da data",
+            "rank": 20
+        },
+        "ACl": {
+            "caption": "Valor 3",
+            "editor": "DynamicValue",
+            "name": "filter_value3",
+            "optional": true,
+            "rank": 21,
+            "value": "text"
+        },
+        "ACm": {
+            "caption": "Coluna 4",
+            "editor": "DynamicValue",
+            "name": "filter_column4",
+            "optional": true,
+            "rank": 22,
+            "value": "text"
+        },
+        "ACn": {
+            "caption": "Operador 4",
+            "doc": " igual: filtra registros onde a coluna é exatamente igual ao valor informado.  diferente: filtra registros onde a coluna é diferente do valor informado.  maior que: filtra números ou datas maiores que o valor informado.  maior ou igual: filtra números ou datas maiores ou iguais ao valor informado.  menor que: filtra números ou datas menores que o valor informado.  menor ou igual: filtra números ou datas menores ou iguais ao valor informado.  parecido: faz busca textual com like, diferenciando maiúsculas e minúsculas. Use % como curinga, exemplo: %rafael%.  parecido sem diferenciar maiúsculas/minúsculas: faz busca textual com ilike, sem diferenciar maiúsculas e minúsculas. Use % como curinga, exemplo: %rafael%.  dentro de uma lista: filtra registros onde a coluna está dentro de uma lista de valores separados por vírgula. Exemplo: pago,pendente,cancelado.  é null / true / false: filtra valores especiais como null, true ou false.  entre: filtra valores dentro de um intervalo. Use valor inicial e valor final, exemplo: 10 e 50 ou 2026-05-01 e 2026-05-31.  após da data: filtra registros com data maior que a data informada. Exemplo: 2026-05-01.  antes da data: filtra registros com data menor que a data informada. Exemplo: 2026-05-31.",
+            "editor": "Dropdown",
+            "name": "filter_operator4",
+            "optional": true,
+            "options": "igual, diferente, maior que, maior ou igual, menor que, menor ou igual, parecido, parecido sem diferenciar maiúsculas/minúsculas, dentro de uma lista, é null / true / false, entre, após da data, antes da data",
+            "rank": 23
+        },
+        "ACo": {
+            "caption": "Valor 4",
+            "editor": "DynamicValue",
+            "name": "filter_value4",
+            "optional": true,
+            "rank": 24,
+            "value": "text"
+        },
+        "ACp": {
+            "caption": "Operador Lógico",
+            "default_val": "AND",
+            "editor": "Dropdown",
+            "name": "filter_logic",
+            "options": "AND,OR",
+            "rank": 11
+        },
+        "ACq": {
+            "caption": "Como funciona o operador lógico? AND: todos os filtros precisam bater, OR: qualquer um dos filtros pode bater.",
+            "editor": "Label",
+            "name": "info_operador",
+            "rank": 12
+        },
+        "AEb": {
+            "caption": "Agrupamento de resultados",
+            "editor": "Label",
+            "name": "agrupamento",
+            "rank": 41
+        },
+        "AEc": {
+            "caption": "group_by_column_1",
+            "editor": "DynamicValue",
+            "name": "group_by_column_1",
+            "optional": true,
+            "rank": 43,
+            "value": "text"
+        },
+        "AEd": {
+            "caption": "group_by_column_2",
+            "editor": "DynamicValue",
+            "name": "group_by_column_2",
+            "optional": true,
+            "rank": 44,
+            "value": "text"
+        },
+        "AEe": {
+            "caption": "group_by_column_3",
+            "editor": "DynamicValue",
+            "name": "group_by_column_3",
+            "optional": true,
+            "rank": 45,
+            "value": "text"
+        },
+        "AFf": {
+            "caption": "Habilitar agrupamento",
+            "default_val": false,
+            "editor": "Checkbox",
+            "name": "enabled_group_by",
+            "rank": 42
+        },
+        "AFg": {
+            "caption": "group_aggregate_column_1",
+            "doc": "coluna ou expressão numérica para somar dentro de cada grupo.",
+            "editor": "DynamicValue",
+            "name": "group_aggregate_column_1",
+            "optional": true,
+            "rank": 46,
+            "value": "text"
+        },
+        "AFh": {
+            "caption": "group_aggregate_column_2",
+            "doc": "coluna ou expressão numérica para somar dentro de cada grupo.",
+            "editor": "DynamicValue",
+            "name": "group_aggregate_column_2",
+            "optional": true,
+            "rank": 47,
+            "value": "text"
+        },
+        "AFi": {
+            "caption": "group_aggregate_column_3",
+            "doc": "coluna ou expressão numérica para somar dentro de cada grupo.",
+            "editor": "DynamicValue",
+            "name": "group_aggregate_column_3",
+            "optional": true,
+            "rank": 48,
+            "value": "text"
+        },
+        "AFj": {
+            "caption": "enabled_distinct",
+            "default_val": false,
+            "doc": "para ativar lista de valores únicos.",
+            "editor": "Checkbox",
+            "name": "enabled_distinct",
+            "rank": 49
+        },
+        "AFk": {
+            "caption": "distinct_column",
+            "doc": "coluna usada no distinct.",
+            "editor": "DynamicValue",
+            "name": "distinct_column",
+            "optional": true,
+            "rank": 50,
+            "value": "text"
+        },
+        "AFl": {
+            "caption": "Pagina",
+            "default_val": 1,
+            "doc": "número da página, começando em 1",
+            "editor": "DynamicValue",
+            "name": "page",
+            "optional": true,
+            "rank": 32,
+            "value": "number"
+        },
+        "AFm": {
+            "caption": "Quantidade por pagina",
+            "doc": "quantidade por página",
+            "editor": "DynamicValue",
+            "name": "page_size",
+            "optional": true,
+            "rank": 33,
+            "value": "number"
+        },
+        "AFn": {
+            "caption": "Paginação da pesquisa",
+            "editor": "Label",
+            "name": "paginaçâo",
+            "rank": 31
+        },
+        "AFo": {
+            "caption": "Busca Textual",
+            "default_val": false,
+            "doc": "para ativar busca textual.",
+            "editor": "Checkbox",
+            "name": "enabled_text_search",
+            "rank": 26
+        },
+        "AFp": {
+            "caption": "Texto pesquisado",
+            "editor": "DynamicValue",
+            "name": "search_text",
+            "optional": true,
+            "rank": 27,
+            "value": "text"
+        },
+        "AFq": {
+            "caption": "search_columns",
+            "doc": "colunas separadas por vírgula, exemplo name,email,description",
+            "editor": "DynamicValue",
+            "name": "search_columns",
+            "optional": true,
+            "rank": 28,
+            "value": "text"
+        },
+        "AFr": {
+            "caption": "JSON",
+            "doc": "JSON com filtros extras. Ex. [   {\"column\":\"status\",\"operator\":\"eq\",\"value\":\"active\"},   {\"column\":\"amount\",\"operator\":\"gte\",\"value\":100} ]",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "advanced_filters_json",
+            "optional": true,
+            "rank": 30,
+            "value": "text"
+        },
+        "AFs": {
+            "caption": "Pesquisa textual",
+            "editor": "Label",
+            "name": "pesquisa_textual",
+            "rank": 25
+        },
+        "AFt": {
+            "caption": "Filtro Avançado",
+            "editor": "Label",
+            "name": "filtro_avancado",
+            "rank": 29
         }
     },
     "icon": "ion-search",
@@ -96,7 +426,7 @@
                 "fn": "function(properties, context) {\n\n\n\n}"
             },
             "name": "success",
-            "value": "text"
+            "value": "boolean"
         },
         "ABa": {
             "caption": "rows_json",
@@ -138,6 +468,192 @@
             },
             "name": "is_loading",
             "value": "boolean"
+        },
+        "ACU": {
+            "caption": "result_sum_column_1",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "result_sum_column_1",
+            "value": "number"
+        },
+        "ACV": {
+            "caption": "result_sum_column_2",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "result_sum_column_2",
+            "value": "number"
+        },
+        "ACW": {
+            "caption": "result_sum_column_3",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "result_sum_column_3",
+            "value": "number"
+        },
+        "ACX": {
+            "caption": "result_media",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "result_media",
+            "value": "number"
+        },
+        "ACY": {
+            "caption": "result_maximo",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "result_maximo",
+            "value": "number"
+        },
+        "ACZ": {
+            "caption": "result_minimo",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "result_minimo",
+            "value": "number"
+        },
+        "AEf": {
+            "caption": "grouped_by_1",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "grouped_by_1",
+            "value": "text"
+        },
+        "AEg": {
+            "caption": "grouped_by_2",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "grouped_by_2",
+            "value": "text"
+        },
+        "AEh": {
+            "caption": "grouped_by_3",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "grouped_by_3",
+            "value": "text"
+        },
+        "AFu": {
+            "caption": "grouped_by_1_count",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "grouped_by_1_count",
+            "value": "number"
+        },
+        "AFv": {
+            "caption": "grouped_by_2_count",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "grouped_by_2_count",
+            "value": "number"
+        },
+        "AFw": {
+            "caption": "grouped_by_3_count",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "grouped_by_3_count",
+            "value": "number"
+        },
+        "AFx": {
+            "caption": "grouped_by_1_aggregate",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "grouped_by_1_aggregate",
+            "value": "number"
+        },
+        "AFy": {
+            "caption": "grouped_by_2_aggregate",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "grouped_by_2_aggregate",
+            "value": "number"
+        },
+        "AFz": {
+            "caption": "grouped_by_3_aggregate",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "grouped_by_3_aggregate",
+            "value": "number"
+        },
+        "AGA": {
+            "caption": "distinct_values",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "is_list": true,
+            "name": "distinct_values",
+            "value": "text"
+        },
+        "AGB": {
+            "caption": "distinct_count",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "distinct_count",
+            "value": "number"
+        },
+        "AGC": {
+            "caption": "total_count",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "total_count",
+            "value": "number"
+        },
+        "AGD": {
+            "caption": "current_page",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "current_page",
+            "value": "number"
+        },
+        "AGE": {
+            "caption": "total_pages",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "total_pages",
+            "value": "number"
+        },
+        "AGF": {
+            "caption": "has_more",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "has_more",
+            "value": "boolean"
+        },
+        "AGG": {
+            "caption": "debug_info",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "debug_info",
+            "value": "text"
         }
     }
 }

@@ -1,0 +1,13 @@
+{
+    "caption": "Login with Google",
+    "fields": {
+        "AFd": {
+            "caption": "URL",
+            "editor": "DynamicValue",
+            "name": "redirect_url",
+            "optional": true,
+            "rank": 0,
+            "value": "text"
+        }
+    }
+}

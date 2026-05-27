@@ -1,0 +1,166 @@
+{
+    "category": "data (things)",
+    "display": "Get Many Row - Supabase (SS)",
+    "fields": {
+        "ADb": {
+            "caption": "table_name",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "ADc": {
+            "caption": "filter_1_column",
+            "editor": "DynamicValue",
+            "name": "filter_1_column",
+            "optional": true,
+            "rank": 1,
+            "value": "text"
+        },
+        "ADd": {
+            "caption": "filter_1_operator",
+            "default_val": "Igual (eq)",
+            "editor": "Dropdown",
+            "name": "filter_1_operator",
+            "optional": true,
+            "options": "Igual (eq),Diferente (neq),Maior que (gt),Maior ou igual (gte),Menor que (lt),Menor ou igual (lte),Contém (ilike),Começa com (ilike),Termina com (ilike),Está em lista (in),É nulo (is null),Não é nulo (not null)",
+            "rank": 2
+        },
+        "ADe": {
+            "caption": "filter_1_value",
+            "editor": "DynamicValue",
+            "name": "filter_1_value",
+            "optional": true,
+            "rank": 3,
+            "value": "text"
+        },
+        "ADf": {
+            "caption": "filter_2_column",
+            "editor": "DynamicValue",
+            "name": "filter_2_column",
+            "optional": true,
+            "rank": 4,
+            "value": "text"
+        },
+        "ADg": {
+            "caption": "filter_2_operator",
+            "default_val": "Igual (eq)",
+            "editor": "Dropdown",
+            "name": "filter_2_operator",
+            "optional": true,
+            "options": "Igual (eq),Diferente (neq),Maior que (gt),Maior ou igual (gte),Menor que (lt),Menor ou igual (lte),Contém (ilike),Começa com (ilike),Termina com (ilike),Está em lista (in),É nulo (is null),Não é nulo (not null)",
+            "rank": 5
+        },
+        "ADh": {
+            "caption": "filter_2_value",
+            "editor": "DynamicValue",
+            "name": "filter_2_value",
+            "optional": true,
+            "rank": 6,
+            "value": "text"
+        },
+        "ADi": {
+            "caption": "select_columns",
+            "default_val": "*",
+            "editor": "DynamicValue",
+            "name": "select_columns",
+            "optional": true,
+            "rank": 7,
+            "value": "text"
+        },
+        "ADj": {
+            "caption": "limit",
+            "doc": "50",
+            "editor": "DynamicValue",
+            "name": "limit",
+            "optional": true,
+            "rank": 8,
+            "value": "number"
+        },
+        "ADk": {
+            "caption": "order_column",
+            "editor": "DynamicValue",
+            "name": "order_column",
+            "optional": true,
+            "rank": 9,
+            "value": "text"
+        },
+        "ADl": {
+            "caption": "order_ascending",
+            "default_val": true,
+            "editor": "Checkbox",
+            "name": "order_ascending",
+            "optional": true,
+            "rank": 10
+        },
+        "ADm": {
+            "caption": "Key's and ID's",
+            "editor": "Label",
+            "name": "key",
+            "rank": 11
+        },
+        "ADn": {
+            "caption": "project_id_input",
+            "editor": "DynamicValue",
+            "name": "project_id_input",
+            "optional": true,
+            "rank": 12,
+            "value": "text"
+        },
+        "ADo": {
+            "caption": "api_key_input",
+            "editor": "DynamicValue",
+            "name": "api_key_input",
+            "optional": true,
+            "rank": 13,
+            "value": "text"
+        },
+        "ADp": {
+            "caption": "access_token",
+            "editor": "DynamicValue",
+            "name": "access_token",
+            "optional": true,
+            "rank": 14,
+            "value": "text"
+        }
+    },
+    "return_value": {
+        "ADq": {
+            "caption": "success",
+            "name": "success",
+            "rank": 0,
+            "value": "boolean"
+        },
+        "ADr": {
+            "caption": "status",
+            "name": "status",
+            "rank": 1,
+            "value": "number"
+        },
+        "ADs": {
+            "caption": "data",
+            "name": "data",
+            "rank": 2,
+            "value": "text"
+        },
+        "ADt": {
+            "caption": "count",
+            "name": "count",
+            "rank": 3,
+            "value": "number"
+        },
+        "AEQ": {
+            "caption": "error",
+            "name": "error",
+            "rank": 4,
+            "value": "text"
+        },
+        "AER": {
+            "caption": "error_type",
+            "name": "error_type",
+            "rank": 5,
+            "value": "text"
+        }
+    },
+    "type": "server_side"
+}

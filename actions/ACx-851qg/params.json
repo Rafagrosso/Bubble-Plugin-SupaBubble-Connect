@@ -1,0 +1,92 @@
+{
+    "category": "data (things)",
+    "display": "Insert Row - Supabase (SS)",
+    "fields": {
+        "ACu": {
+            "caption": "table_name",
+            "doc": "Nome da tabela",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "ACv": {
+            "caption": "data_json",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "data_json",
+            "rank": 1,
+            "value": "text"
+        },
+        "ACy": {
+            "caption": "project_id_input",
+            "editor": "DynamicValue",
+            "name": "project_id_input",
+            "optional": true,
+            "rank": 4,
+            "value": "text"
+        },
+        "ACz": {
+            "caption": "api_key_input",
+            "editor": "DynamicValue",
+            "name": "api_key_input",
+            "optional": true,
+            "rank": 5,
+            "value": "text"
+        },
+        "ADA": {
+            "caption": "access_token",
+            "editor": "DynamicValue",
+            "name": "access_token",
+            "optional": true,
+            "rank": 6,
+            "value": "text"
+        },
+        "ADB": {
+            "caption": "return_row",
+            "default_val": false,
+            "editor": "Checkbox",
+            "name": "return_row",
+            "rank": 2
+        },
+        "ADF": {
+            "caption": "Key's or ID's",
+            "editor": "Label",
+            "name": "key",
+            "rank": 3
+        }
+    },
+    "return_value": {
+        "ADC": {
+            "caption": "success",
+            "name": "success",
+            "rank": 0,
+            "value": "boolean"
+        },
+        "ADD": {
+            "caption": "status",
+            "name": "status",
+            "rank": 1,
+            "value": "number"
+        },
+        "ADE": {
+            "caption": "data",
+            "name": "data",
+            "rank": 2,
+            "value": "text"
+        },
+        "AEM": {
+            "caption": "error_type",
+            "name": "error_type",
+            "rank": 3,
+            "value": "text"
+        },
+        "AEN": {
+            "caption": "error",
+            "name": "error",
+            "rank": 4,
+            "value": "text"
+        }
+    },
+    "type": "server_side"
+}

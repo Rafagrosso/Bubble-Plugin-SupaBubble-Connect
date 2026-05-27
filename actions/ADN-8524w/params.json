@@ -1,0 +1,106 @@
+{
+    "category": "data (things)",
+    "display": "Update Row - Supabase (SS)",
+    "fields": {
+        "ADG": {
+            "caption": "table_name",
+            "doc": "Nome da tabela",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "ADH": {
+            "caption": "data_json",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "data_json",
+            "rank": 3,
+            "value": "text"
+        },
+        "ADI": {
+            "caption": "project_id_input",
+            "editor": "DynamicValue",
+            "name": "project_id_input",
+            "optional": true,
+            "rank": 6,
+            "value": "text"
+        },
+        "ADJ": {
+            "caption": "api_key_input",
+            "editor": "DynamicValue",
+            "name": "api_key_input",
+            "optional": true,
+            "rank": 7,
+            "value": "text"
+        },
+        "ADK": {
+            "caption": "access_token",
+            "editor": "DynamicValue",
+            "name": "access_token",
+            "optional": true,
+            "rank": 8,
+            "value": "text"
+        },
+        "ADL": {
+            "caption": "return_row",
+            "default_val": false,
+            "editor": "Checkbox",
+            "name": "return_row",
+            "rank": 4
+        },
+        "ADM": {
+            "caption": "Key's or ID's",
+            "editor": "Label",
+            "name": "key",
+            "rank": 5
+        },
+        "ADO": {
+            "caption": "match_column",
+            "editor": "DynamicValue",
+            "name": "match_column",
+            "rank": 1,
+            "value": "text"
+        },
+        "ADP": {
+            "caption": "match_value",
+            "editor": "DynamicValue",
+            "name": "match_value",
+            "rank": 2,
+            "value": "text"
+        }
+    },
+    "return_value": {
+        "ADC": {
+            "caption": "success",
+            "name": "success",
+            "rank": 0,
+            "value": "boolean"
+        },
+        "ADD": {
+            "caption": "status",
+            "name": "status",
+            "rank": 1,
+            "value": "number"
+        },
+        "ADE": {
+            "caption": "data",
+            "name": "data",
+            "rank": 2,
+            "value": "text"
+        },
+        "AEO": {
+            "caption": "error",
+            "name": "error",
+            "rank": 3,
+            "value": "text"
+        },
+        "AEP": {
+            "caption": "error_type",
+            "name": "error_type",
+            "rank": 4,
+            "value": "text"
+        }
+    },
+    "type": "server_side"
+}

@@ -1,0 +1,56 @@
+{
+    "caption": "Sign-up with Email User",
+    "fields": {
+        "AFW": {
+            "caption": "Nome",
+            "editor": "DynamicValue",
+            "name": "name",
+            "rank": 0,
+            "value": "text"
+        },
+        "AFX": {
+            "caption": "E-mail",
+            "editor": "DynamicValue",
+            "name": "email",
+            "rank": 1,
+            "value": "text"
+        },
+        "AFY": {
+            "caption": "Senha (password)",
+            "editor": "DynamicValue",
+            "name": "password",
+            "rank": 2,
+            "value": "text"
+        },
+        "AFZ": {
+            "caption": "Telefone",
+            "editor": "DynamicValue",
+            "name": "phone",
+            "optional": true,
+            "rank": 3,
+            "value": "text"
+        },
+        "AFa": {
+            "caption": "Habilitar redirecionamento",
+            "default_val": false,
+            "doc": "Página ou URL para onde o usuário será enviado quando cadastrar.",
+            "editor": "Checkbox",
+            "name": "redirect_after_signup",
+            "rank": 5
+        },
+        "AFb": {
+            "caption": "URL",
+            "doc": "Quando marcado, redireciona o usuário para a URL informada.",
+            "editor": "DynamicValue",
+            "name": "redirect_url",
+            "rank": 6,
+            "value": "text"
+        },
+        "AFc": {
+            "caption": "Redirecionamento após login",
+            "editor": "Label",
+            "name": "redirecionamento",
+            "rank": 4
+        }
+    }
+}

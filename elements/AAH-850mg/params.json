@@ -6,6 +6,28 @@
         "width": 10
     },
     "display": "Supabase Auth",
+    "events": {
+        "AEU": {
+            "caption": "auth_ready",
+            "name": "auth_ready"
+        },
+        "AEV": {
+            "caption": "user_logged_in",
+            "name": "user_logged_in"
+        },
+        "AEW": {
+            "caption": "user_logged_out",
+            "name": "user_logged_out"
+        },
+        "AEX": {
+            "caption": "auth_error",
+            "name": "auth_error"
+        },
+        "AEY": {
+            "caption": "supabase_ready",
+            "name": "supabase_ready"
+        }
+    },
     "fields": {
         "AAa": {
             "caption": "Habilitar redirecionamento",
@@ -23,6 +45,14 @@
             "optional": true,
             "rank": 1,
             "value": "text"
+        },
+        "AEa": {
+            "caption": "Hide bubble loading bar",
+            "default_val": false,
+            "doc": "Ocultar barra de carregamento em eventos.",
+            "editor": "Checkbox",
+            "name": "hide_bubble_loading_bar",
+            "rank": 2
         }
     },
     "icon": "ion-android-exit",
@@ -76,14 +106,6 @@
             "name": "auth_status",
             "value": "text"
         },
-        "AAT": {
-            "caption": "refresh_token",
-            "initialization_code": {
-                "fn": "function(properties, context) {\n\n\n\n}"
-            },
-            "name": "refresh_token",
-            "value": "text"
-        },
         "AAU": {
             "caption": "script_loaded ",
             "initialization_code": {
@@ -114,6 +136,30 @@
                 "fn": "function(properties, context) {\n\n\n\n}"
             },
             "name": "profile_image_url",
+            "value": "text"
+        },
+        "ACr": {
+            "caption": "error_message",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "error_message",
+            "value": "text"
+        },
+        "ACs": {
+            "caption": "provider",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "provider",
+            "value": "text"
+        },
+        "ACt": {
+            "caption": "user_metadata",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "user_metadata",
             "value": "text"
         }
     }

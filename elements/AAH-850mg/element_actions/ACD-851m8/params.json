@@ -1,0 +1,29 @@
+{
+    "caption": "Update User",
+    "fields": {
+        "ACE": {
+            "caption": "Name",
+            "editor": "DynamicValue",
+            "name": "name",
+            "optional": true,
+            "rank": 0,
+            "value": "text"
+        },
+        "ACF": {
+            "caption": "Phone",
+            "editor": "DynamicValue",
+            "name": "phone",
+            "optional": true,
+            "rank": 1,
+            "value": "text"
+        },
+        "ACG": {
+            "caption": "Profile image URL",
+            "editor": "DynamicValue",
+            "name": "profile_image_url",
+            "optional": true,
+            "rank": 2,
+            "value": "text"
+        }
+    }
+}
