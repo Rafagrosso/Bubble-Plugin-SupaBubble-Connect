@@ -1,4 +1,16 @@
 function(properties, context) {
+  window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
+  window.APP = window.APP || {};
+
+  var supabase =
+    window.SUPABUBBLE_CONNECT.supabase ||
+    window.APP.supabase;
+
+  if (!supabase || !supabase.auth) {
+    alert("Supabase não foi inicializado.");
+    return;
+  }
+
   var email = properties.email;
   var password = properties.password;
   var name = properties.name;
@@ -14,7 +26,7 @@ function(properties, context) {
     return;
   }
 
-  if (password.length < 6) {
+  if (String(password).length < 6) {
     alert("A senha deve ter no mínimo 6 caracteres.");
     return;
   }
@@ -23,13 +35,15 @@ function(properties, context) {
 
   if (name) {
     metadata.name = name;
+    metadata.full_name = name;
+    metadata.display_name = name;
   }
 
   if (phone) {
     metadata.phone = phone;
   }
 
-  return window.APP.supabase.auth.signUp({
+  return supabase.auth.signUp({
     email: email,
     password: password,
     options: {
@@ -41,7 +55,7 @@ function(properties, context) {
       return;
     }
 
-    return window.APP.supabase.auth.signOut().then(function(logoutResult) {
+    return supabase.auth.signOut().then(function(logoutResult) {
       if (logoutResult && logoutResult.error) {
         alert("Usuário cadastrado, mas ocorreu erro ao sair da conta: " + logoutResult.error.message);
         return;
@@ -52,6 +66,6 @@ function(properties, context) {
       }
     });
   }).catch(function(error) {
-    alert("Erro inesperado: " + error.message);
+    alert("Erro inesperado: " + (error && error.message ? error.message : error));
   });
 }

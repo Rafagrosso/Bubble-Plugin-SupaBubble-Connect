@@ -1,4 +1,4 @@
-function(properties, context) {
+function(instance, properties, context) {
   window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
   window.APP = window.APP || {};
 
@@ -6,16 +6,30 @@ function(properties, context) {
     window.SUPABUBBLE_CONNECT.supabase ||
     window.APP.supabase;
 
-  if (!supabase) {
-    alert("Supabase não foi inicializado.");
-    return;
+  function publishError(message) {
+    try {
+      instance.publishState("error_message", message || "");
+    } catch(e) {}
   }
 
-  var name = properties.name;
-  var phone = properties.phone;
-  var profileImageUrl = properties.profile_image_url;
+  function triggerPluginEvent(eventName) {
+    try {
+      if (typeof instance.triggerEvent === "function") {
+        instance.triggerEvent(eventName);
+      }
+    } catch(e) {}
+  }
 
-  var userData = {};
+  function failWith(code, message) {
+    publishError(code);
+    triggerPluginEvent("auth_error");
+    if (message) alert(message);
+  }
+
+  if (!supabase || !supabase.auth) {
+    failWith("supabase_client_not_ready", "Supabase não foi inicializado.");
+    return;
+  }
 
   function normalizeUrl(url) {
     if (!url) return "";
@@ -29,7 +43,11 @@ function(properties, context) {
     return url;
   }
 
-  profileImageUrl = normalizeUrl(profileImageUrl);
+  var name = properties.name;
+  var phone = properties.phone;
+  var profileImageUrl = normalizeUrl(properties.profile_image_url);
+
+  var userData = {};
 
   if (name) {
     userData.name = name;
@@ -59,13 +77,18 @@ function(properties, context) {
     data: userData
   }).then(function(result) {
     if (result.error) {
-      alert("Erro ao atualizar dados do usuário: " + result.error.message);
+      failWith(
+        result.error.message || "update_user_failed",
+        "Erro ao atualizar dados do usuário: " + result.error.message
+      );
       return;
     }
 
-    console.log("Dados do usuário atualizados com sucesso.");
+    publishError("");
   }).catch(function(error) {
-    alert("Erro inesperado ao atualizar dados do usuário.");
-    console.error(error);
+    failWith(
+      error && error.message ? error.message : "update_user_failed",
+      "Erro inesperado ao atualizar dados do usuário."
+    );
   });
 }

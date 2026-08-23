@@ -102,11 +102,19 @@ async function(properties, context) {
     "?" +
     params.toString();
 
+  // Evita que um workflow do Bubble fique pendurado se o Supabase não responder.
+  function requestOptions(options) {
+    if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+      options.signal = AbortSignal.timeout(20000);
+    }
+    return options;
+  }
+
   let response;
   let responseText = "";
 
   try {
-    response = await fetch(url, {
+    response = await fetch(url, requestOptions({
       method: "PATCH",
       headers: {
         "apikey": apiKey,
@@ -115,7 +123,7 @@ async function(properties, context) {
         "Prefer": returnRow ? "return=representation" : "return=minimal"
       },
       body: JSON.stringify(rowData)
-    });
+    }));
 
     responseText = await response.text();
   } catch (error) {

@@ -228,19 +228,26 @@ async function(properties, context) {
     "?" +
     params.toString();
 
+  // Evita que um workflow do Bubble fique pendurado se o Supabase não responder.
+  function requestOptions(options) {
+    if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+      options.signal = AbortSignal.timeout(20000);
+    }
+    return options;
+  }
+
   let response;
   let responseText = "";
 
   try {
-    response = await fetch(url, {
+    response = await fetch(url, requestOptions({
       method: "GET",
       headers: {
         "apikey": apiKey,
         "Authorization": "Bearer " + bearerToken,
-        "Content-Type": "application/json",
-        "Prefer": "count=exact"
+        "Accept": "application/json"
       }
-    });
+    }));
 
     responseText = await response.text();
   } catch (error) {

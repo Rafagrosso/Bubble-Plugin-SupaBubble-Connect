@@ -1,21 +1,53 @@
-function(properties, context) {
-  var email = properties.email;
-  var password = properties.password;
-  var name = properties.name;
-  var phone = properties.phone;
+function(instance, properties, context) {
+  window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
+  window.APP = window.APP || {};
+
+  var supabase =
+    window.SUPABUBBLE_CONNECT.supabase ||
+    window.APP.supabase;
+
+  function publishError(message) {
+    try {
+      instance.publishState("error_message", message || "");
+    } catch(e) {}
+  }
+
+  function triggerPluginEvent(eventName) {
+    try {
+      if (typeof instance.triggerEvent === "function") {
+        instance.triggerEvent(eventName);
+      }
+    } catch(e) {}
+  }
+
+  function failWith(code, message) {
+    publishError(code);
+    triggerPluginEvent("auth_error");
+    if (message) alert(message);
+  }
+
+  if (!supabase || !supabase.auth) {
+    failWith("supabase_client_not_ready", "Supabase não foi inicializado.");
+    return;
+  }
+
+  var email = properties.email || "";
+  var password = properties.password || "";
+  var name = properties.name || "";
+  var phone = properties.phone || "";
 
   if (!email) {
-    alert("Informe o e-mail.");
+    failWith("missing_email", "Informe o e-mail.");
     return;
   }
 
   if (!password) {
-    alert("Informe a senha.");
+    failWith("missing_password", "Informe a senha.");
     return;
   }
 
-  if (password.length < 6) {
-    alert("A senha deve ter no mínimo 6 caracteres.");
+  if (String(password).length < 6) {
+    failWith("password_too_short", "A senha deve ter no mínimo 6 caracteres.");
     return;
   }
 
@@ -23,13 +55,15 @@ function(properties, context) {
 
   if (name) {
     metadata.name = name;
+    metadata.full_name = name;
+    metadata.display_name = name;
   }
 
   if (phone) {
     metadata.phone = phone;
   }
 
-  return window.APP.supabase.auth.signUp({
+  return supabase.auth.signUp({
     email: email,
     password: password,
     options: {
@@ -37,13 +71,21 @@ function(properties, context) {
     }
   }).then(function(result) {
     if (result.error) {
-      alert("Erro ao cadastrar usuário: " + result.error.message);
+      failWith(
+        result.error.message || "signup_failed",
+        "Erro ao cadastrar usuário: " + result.error.message
+      );
       return;
     }
 
-    return window.APP.supabase.auth.signOut().then(function(logoutResult) {
+    publishError("");
+
+    return supabase.auth.signOut().then(function(logoutResult) {
       if (logoutResult && logoutResult.error) {
-        alert("Usuário cadastrado, mas ocorreu erro ao sair da conta: " + logoutResult.error.message);
+        failWith(
+          logoutResult.error.message || "signup_signout_failed",
+          "Usuário cadastrado, mas ocorreu erro ao sair da conta: " + logoutResult.error.message
+        );
         return;
       }
 
@@ -52,6 +94,9 @@ function(properties, context) {
       }
     });
   }).catch(function(error) {
-    alert("Erro inesperado: " + error.message);
+    failWith(
+      error && error.message ? error.message : "signup_failed",
+      "Erro inesperado ao cadastrar usuário."
+    );
   });
 }

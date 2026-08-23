@@ -1,8 +1,27 @@
 function(properties, context) {
+  window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
+  window.APP = window.APP || {};
 
-  return window.APP.supabase.auth.signInWithPassword({
-    email: properties.email,
-    password: properties.password
+  var supabase =
+    window.SUPABUBBLE_CONNECT.supabase ||
+    window.APP.supabase;
+
+  if (!supabase || !supabase.auth) {
+    alert("Supabase não foi inicializado.");
+    return;
+  }
+
+  var email = properties.email || "";
+  var password = properties.password || "";
+
+  if (!email || !password) {
+    alert("Informe e-mail e senha.");
+    return;
+  }
+
+  return supabase.auth.signInWithPassword({
+    email: email,
+    password: password
   })
   .then(async function(result) {
 
@@ -27,7 +46,7 @@ function(properties, context) {
 
     if (exigirEmailConfirmado && !emailConfirmado) {
 
-      await window.APP.supabase.auth.signOut();
+      await supabase.auth.signOut();
 
       alert("Confirme seu e-mail antes de acessar sua conta.");
 
@@ -42,8 +61,8 @@ function(properties, context) {
     }
 
   })
-  .catch(function() {
+  .catch(function(error) {
+    console.error("[SupaBubble Connect] Erro interno ao realizar login.", error);
     alert("Erro interno ao realizar login.");
   });
-
 }

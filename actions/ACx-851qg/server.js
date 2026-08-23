@@ -36,16 +36,30 @@ async function(properties, context) {
     return fail("json_syntax", "JSON inválido: " + error.message, 400);
   }
 
-  if (
-    !rowData ||
-    typeof rowData !== "object" ||
-    Array.isArray(rowData)
-  ) {
+  if (!rowData || typeof rowData !== "object") {
     return fail(
       "json_format",
-      "O JSON precisa ser um objeto válido. Exemplo: {\"nome\":\"João\"}",
+      "O JSON precisa ser um objeto ou uma lista de objetos. Exemplo: {\"nome\":\"João\"}",
       400
     );
+  }
+
+  if (Array.isArray(rowData)) {
+    if (rowData.length === 0) {
+      return fail("json_format", "A lista de registros está vazia.", 400);
+    }
+
+    const invalidRow = rowData.some(function(row) {
+      return !row || typeof row !== "object" || Array.isArray(row);
+    });
+
+    if (invalidRow) {
+      return fail(
+        "json_format",
+        "Cada item da lista precisa ser um objeto. Exemplo: [{\"nome\":\"João\"}]",
+        400
+      );
+    }
   }
 
   const pluginProjectId =
@@ -100,11 +114,19 @@ async function(properties, context) {
     ".supabase.co/rest/v1/" +
     encodeURIComponent(tableName);
 
+  // Evita que um workflow do Bubble fique pendurado se o Supabase não responder.
+  function requestOptions(options) {
+    if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+      options.signal = AbortSignal.timeout(20000);
+    }
+    return options;
+  }
+
   let response;
   let responseText = "";
 
   try {
-    response = await fetch(url, {
+    response = await fetch(url, requestOptions({
       method: "POST",
       headers: {
         "apikey": apiKey,
@@ -113,7 +135,7 @@ async function(properties, context) {
         "Prefer": returnRow ? "return=representation" : "return=minimal"
       },
       body: JSON.stringify(rowData)
-    });
+    }));
 
     responseText = await response.text();
   } catch (error) {

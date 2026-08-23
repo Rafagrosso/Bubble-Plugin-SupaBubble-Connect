@@ -6,7 +6,7 @@ function(properties, context) {
     window.SUPABUBBLE_CONNECT.supabase ||
     window.APP.supabase;
 
-  if (!supabase) {
+  if (!supabase || !supabase.auth) {
     alert("Supabase não foi inicializado.");
     return;
   }
@@ -63,7 +63,6 @@ function(properties, context) {
       return;
     }
 
-    console.log("Dados do usuário atualizados com sucesso.");
   }).catch(function(error) {
     alert("Erro inesperado ao atualizar dados do usuário.");
     console.error(error);

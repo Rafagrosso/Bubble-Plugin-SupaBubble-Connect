@@ -55,9 +55,6 @@ function(instance, properties, context) {
     instance.publishState("grouped_by_1_aggregate", []);
     instance.publishState("grouped_by_2_aggregate", []);
     instance.publishState("grouped_by_3_aggregate", []);
-    instance.publishState("grouped_by_1_json", "[]");
-    instance.publishState("grouped_by_2_json", "[]");
-    instance.publishState("grouped_by_3_json", "[]");
     instance.publishState("distinct_values", []);
     instance.publishState("distinct_count", 0);
     instance.publishState("result_sum_column_1", 0);
@@ -85,13 +82,41 @@ function(instance, properties, context) {
     if (showErrorPopup && allowPopup === true) alert(message);
   }
 
+  function resolveSupabase() {
+    window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
+    window.APP = window.APP || {};
+    return window.SUPABUBBLE_CONNECT.supabase || window.APP.supabase || null;
+  }
+
+  function createOwnClient() {
+    var projectId = context.keys["Project ID"] || context.keys.project_id;
+    var anonKey = context.keys["Anon Public Key"] || context.keys.anon_public_key;
+
+    if (!projectId || !anonKey) return null;
+    if (!window.supabase || typeof window.supabase.createClient !== "function") return null;
+
+    var NS = window.SUPABUBBLE_CONNECT;
+
+    NS.supabase = window.supabase.createClient(
+      "https://" + projectId + ".supabase.co",
+      anonKey,
+      { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
+    );
+    NS.supabaseProjectId = projectId;
+    window.APP.supabase = NS.supabase;
+
+    return NS.supabase;
+  }
+
   function waitForSupabase(callback, attemptsLeft) {
-    if (window.APP && window.APP.supabase) {
-      callback(window.APP.supabase);
+    var supabase = resolveSupabase() || createOwnClient();
+
+    if (supabase) {
+      callback(supabase);
       return;
     }
     if (attemptsLeft <= 0) {
-      setError("Supabase não foi inicializado.", true);
+      setError("Supabase não foi inicializado. Adicione o elemento Supabase Auth na página ou configure as keys do plugin.", true);
       return;
     }
     setTimeout(function() { waitForSupabase(callback, attemptsLeft - 1); }, 300);
@@ -155,7 +180,11 @@ function(instance, properties, context) {
     if (value === null) return "null";
     if (value === true) return "true";
     if (value === false) return "false";
-    return String(value).replace(/,/g, "\\,").trim();
+    var text = String(value).trim();
+    if (text === "" || /[,()"\\]/.test(text)) {
+      return '"' + text.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+    }
+    return text;
   }
 
   function getAdvancedFilters() {
@@ -236,8 +265,8 @@ function(instance, properties, context) {
     if (!enableTextSearch || text === "" || !searchColumns) return query;
     var columns = String(searchColumns).split(",").map(function(item) { return item.trim(); }).filter(function(item) { return item !== ""; });
     if (columns.length === 0) return query;
-    var escaped = text.replace(/,/g, "\\,");
-    query = query.or(columns.map(function(column) { return column + ".ilike.%" + escaped + "%"; }).join(","));
+    var escaped = formatOrValue("%" + text + "%");
+    query = query.or(columns.map(function(column) { return column + ".ilike." + escaped; }).join(","));
     return query;
   }
 
@@ -422,9 +451,6 @@ function(instance, properties, context) {
     instance.publishState("grouped_by_1_aggregate", group1.aggregates);
     instance.publishState("grouped_by_2_aggregate", group2.aggregates);
     instance.publishState("grouped_by_3_aggregate", group3.aggregates);
-    instance.publishState("grouped_by_1_json", JSON.stringify(group1.json));
-    instance.publishState("grouped_by_2_json", JSON.stringify(group2.json));
-    instance.publishState("grouped_by_3_json", JSON.stringify(group3.json));
     instance.publishState("distinct_values", distinctValues);
     instance.publishState("distinct_count", distinctValues.length);
     instance.publishState("result_sum_column_1", calculateSum(rows, properties.sum_column_1));
@@ -450,10 +476,19 @@ function(instance, properties, context) {
       properties.media_column || "", properties.maximo_column || "", properties.minimo_column || ""
     ].join("|");
 
+    instance.data.getRowLatestFetch = refreshRows;
+
     if (instance.data.getRowChannel && instance.data.getRowChannelKey === channelKey) return;
     removeRealtimeChannel(supabase);
     instance.data.getRowChannelKey = channelKey;
-    instance.data.getRowChannel = supabase.channel("supabubble-get-row-" + tableName + "-" + Date.now()).on("postgres_changes", { event: "*", schema: "public", table: tableName }, function(payload) { refreshRows(false); }).subscribe();
+    instance.data.getRowChannel = supabase
+      .channel("supabubble-get-row-" + tableName + "-" + Date.now())
+      .on("postgres_changes", { event: "*", schema: "public", table: tableName }, function(payload) {
+        if (typeof instance.data.getRowLatestFetch === "function") {
+          instance.data.getRowLatestFetch(false);
+        }
+      })
+      .subscribe();
   }
 
   if (!tableName) {

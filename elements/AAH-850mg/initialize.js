@@ -2,7 +2,11 @@ function(instance, context) {
   window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
 
   const DEFAULT_PROFILE_IMAGE_URL =
-    "https:/ jpg";
+    "https://9a110ffb3215b92bf952624b5c975e2f.cdn.bubble.io/f1778532769206x387457561949613000/219eaea67aafa864db091919ce3f5d82.jpg";
+
+  instance.data.authSignature = "";
+  instance.data.sessionCheckRunning = false;
+  instance.data.sessionCheckPending = false;
 
   instance.publishState("script_loaded", false);
   instance.publishState("script_status", "idle");

@@ -1,10 +1,7 @@
 function(instance, properties, context) {
 
-  window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
+  const NS = window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
   window.APP = window.APP || {};
-
-  window.__SUPABASE_AUTH_PLUGIN__ =
-    window.__SUPABASE_AUTH_PLUGIN__ || {};
 
   const PROJECT_ID =
     context.keys["Project ID"] ||
@@ -14,21 +11,16 @@ function(instance, properties, context) {
     context.keys["Anon Public Key"] ||
     context.keys["Anon Public Key - dev."];
 
-  const ENABLE_REDIRECT = properties.enable_redirect === true;
-  const REDIRECT_LOGGED_OUT = properties.redirect_logged_out || "";
-  const HIDE_BUBBLE_LOADING_BAR = properties.hide_bubble_loading_bar === true;
-
   const DEFAULT_PROFILE_IMAGE_URL =
     "https://9a110ffb3215b92bf952624b5c975e2f.cdn.bubble.io/f1778532769206x387457561949613000/219eaea67aafa864db091919ce3f5d82.jpg";
 
-  if (instance.data.started && instance.data.startedProjectId === PROJECT_ID) {
-    return;
-  }
-
-  if (PROJECT_ID && ANON_KEY) {
-    instance.data.started = true;
-    instance.data.startedProjectId = PROJECT_ID;
-  }
+  // As configurações são relidas em todo update, para que mudanças de
+  // propriedade passem a valer mesmo depois do client já ter sido criado.
+  instance.data.config = {
+    enableRedirect: properties.enable_redirect === true,
+    redirectLoggedOut: properties.redirect_logged_out || "",
+    hideBubbleLoadingBar: properties.hide_bubble_loading_bar === true
+  };
 
   function publishScriptStatus(loaded, status) {
     instance.publishState("script_loaded", loaded);
@@ -46,14 +38,14 @@ function(instance, properties, context) {
       style.remove();
     }
 
-    if (window.SUPABUBBLE_CONNECT.loadingBarTimer) {
-      clearTimeout(window.SUPABUBBLE_CONNECT.loadingBarTimer);
-      window.SUPABUBBLE_CONNECT.loadingBarTimer = null;
+    if (NS.loadingBarTimer) {
+      clearTimeout(NS.loadingBarTimer);
+      NS.loadingBarTimer = null;
     }
   }
 
   function hideBubbleLoadingBarForPluginEvent() {
-    if (!HIDE_BUBBLE_LOADING_BAR) return;
+    if (!instance.data.config.hideBubbleLoadingBar) return;
 
     var styleId = "supabubble-hide-bubble-loading-bar";
     var existingStyle = document.getElementById(styleId);
@@ -76,43 +68,38 @@ function(instance, properties, context) {
       document.head.appendChild(style);
     }
 
-    if (window.SUPABUBBLE_CONNECT.loadingBarTimer) {
-      clearTimeout(window.SUPABUBBLE_CONNECT.loadingBarTimer);
+    if (NS.loadingBarTimer) {
+      clearTimeout(NS.loadingBarTimer);
     }
 
-    window.SUPABUBBLE_CONNECT.loadingBarTimer = setTimeout(function() {
+    NS.loadingBarTimer = setTimeout(function() {
       showBubbleLoadingBar();
     }, 2500);
   }
 
-  function triggerPluginEventOnce(eventName, signature) {
+  function triggerPluginEvent(eventName) {
     try {
       if (typeof instance.triggerEvent !== "function") return;
 
-      var now = Date.now();
-      var dedupeKey = eventName + "|" + (signature || "");
-      var eventHistory = instance.data.eventHistory || {};
-      var lastAt = eventHistory[dedupeKey] || 0;
-
-      if (now - lastAt < 1000) return;
-
-      eventHistory[dedupeKey] = now;
-      instance.data.eventHistory = eventHistory;
-
       hideBubbleLoadingBarForPluginEvent();
-
       instance.triggerEvent(eventName);
     } catch(e) {}
   }
 
-  function triggerAuthEvents(primaryEventName, signature) {
-    triggerPluginEventOnce(primaryEventName, signature);
-    triggerPluginEventOnce("auth_ready", signature);
+  // Só dispara os eventos quando o estado de autenticação realmente muda.
+  // Sem isso, cada refresh de token do Supabase re-disparava user_logged_in.
+  function triggerAuthEventsOnChange(primaryEventName, signature) {
+    if (instance.data.authSignature === signature) return;
+
+    instance.data.authSignature = signature;
+
+    triggerPluginEvent(primaryEventName);
+    triggerPluginEvent("auth_ready");
   }
 
   function syncLegacyNamespace() {
-    if (window.SUPABUBBLE_CONNECT.supabase) {
-      window.APP.supabase = window.SUPABUBBLE_CONNECT.supabase;
+    if (NS.supabase) {
+      window.APP.supabase = NS.supabase;
     }
   }
 
@@ -130,10 +117,12 @@ function(instance, properties, context) {
   }
 
   function redirectLoggedOut() {
-    if (!ENABLE_REDIRECT || !REDIRECT_LOGGED_OUT) return;
+    var config = instance.data.config;
+
+    if (!config.enableRedirect || !config.redirectLoggedOut) return;
 
     try {
-      var target = new URL(REDIRECT_LOGGED_OUT, window.location.origin);
+      var target = new URL(config.redirectLoggedOut, window.location.origin);
 
       if (window.location.href !== target.href) {
         window.location.replace(target.href);
@@ -154,17 +143,23 @@ function(instance, properties, context) {
   }
 
   async function atualizarSessao() {
-    if (instance.data.sessionCheckRunning) return;
+    // Chamadas concorrentes não são descartadas: a última fica pendente e
+    // roda logo depois, para não perder um evento de auth.
+    if (instance.data.sessionCheckRunning) {
+      instance.data.sessionCheckPending = true;
+      return;
+    }
+
     instance.data.sessionCheckRunning = true;
 
     syncLegacyNamespace();
 
-    if (!window.SUPABUBBLE_CONNECT.supabase) {
+    if (!NS.supabase) {
       instance.publishState("auth_status", "error");
       publishError("supabase_client_not_ready");
       publishLoggedOut();
 
-      triggerAuthEvents("auth_error", "supabase_client_not_ready");
+      triggerAuthEventsOnChange("auth_error", "error|supabase_client_not_ready");
 
       instance.data.sessionCheckRunning = false;
       return;
@@ -173,14 +168,14 @@ function(instance, properties, context) {
     instance.publishState("auth_status", "checking");
 
     try {
-      const response = await window.SUPABUBBLE_CONNECT.supabase.auth.getSession();
+      const response = await NS.supabase.auth.getSession();
       const session = response && response.data ? response.data.session : null;
 
       if (!session || !session.user) {
         publishError("");
         publishLoggedOut();
 
-        triggerAuthEvents("user_logged_out", "logged_out");
+        triggerAuthEventsOnChange("user_logged_out", "logged_out");
 
         redirectLoggedOut();
         return;
@@ -227,7 +222,7 @@ function(instance, properties, context) {
       instance.publishState("provider", provider);
       publishError("");
 
-      triggerAuthEvents("user_logged_in", "logged_in_" + (user.id || ""));
+      triggerAuthEventsOnChange("user_logged_in", "logged_in|" + (user.id || ""));
 
     } catch(e) {
       var errorMessage = e && e.message ? e.message : "session_check_failed";
@@ -236,11 +231,37 @@ function(instance, properties, context) {
       publishError(errorMessage);
       publishLoggedOut();
 
-      triggerAuthEvents("auth_error", errorMessage);
+      triggerAuthEventsOnChange("auth_error", "error|" + errorMessage);
 
     } finally {
       instance.data.sessionCheckRunning = false;
+
+      if (instance.data.sessionCheckPending) {
+        instance.data.sessionCheckPending = false;
+        atualizarSessao();
+      }
     }
+  }
+
+  // Mantém sempre a versão mais recente do closure acessível ao listener
+  // global, que é compartilhado por todas as instâncias do elemento.
+  instance.data.refreshSession = atualizarSessao;
+
+  NS.instances = NS.instances || [];
+
+  if (!instance.data.registered) {
+    instance.data.registered = true;
+    NS.instances.push(instance);
+  }
+
+  function notifyAllInstances() {
+    (NS.instances || []).forEach(function(registered) {
+      try {
+        if (registered.data && typeof registered.data.refreshSession === "function") {
+          registered.data.refreshSession();
+        }
+      } catch(e) {}
+    });
   }
 
   function iniciarSupabase() {
@@ -250,7 +271,7 @@ function(instance, properties, context) {
       publishError("missing_project_id_or_anon_key");
       publishLoggedOut();
 
-      triggerAuthEvents("auth_error", "missing_project_id_or_anon_key");
+      triggerAuthEventsOnChange("auth_error", "error|missing_project_id_or_anon_key");
 
       return;
     }
@@ -261,16 +282,23 @@ function(instance, properties, context) {
       publishError("supabase_script_not_available");
       publishLoggedOut();
 
-      triggerAuthEvents("auth_error", "supabase_script_not_available");
+      triggerAuthEventsOnChange("auth_error", "error|supabase_script_not_available");
 
       return;
     }
 
     publishScriptStatus(true, "loaded");
 
-    window.SUPABUBBLE_CONNECT.supabase =
-      window.SUPABUBBLE_CONNECT.supabase ||
-      window.supabase.createClient(
+    // Recria o client se o Project ID mudou (ex.: keys de dev x live).
+    if (!NS.supabase || NS.supabaseProjectId !== PROJECT_ID) {
+      if (NS.supabaseAuthSubscription) {
+        try {
+          NS.supabaseAuthSubscription.unsubscribe();
+        } catch(e) {}
+        NS.supabaseAuthSubscription = null;
+      }
+
+      NS.supabase = window.supabase.createClient(
         "https://" + PROJECT_ID + ".supabase.co",
         ANON_KEY,
         {
@@ -282,29 +310,42 @@ function(instance, properties, context) {
         }
       );
 
+      NS.supabaseProjectId = PROJECT_ID;
+      NS.supabaseAuthListenerStarted = false;
+    }
+
     syncLegacyNamespace();
 
-    triggerPluginEventOnce(
-      "supabase_ready",
-      "supabase_ready_" + PROJECT_ID
-    );
+    if (!instance.data.supabaseReadyTriggered) {
+      instance.data.supabaseReadyTriggered = true;
+      triggerPluginEvent("supabase_ready");
+    }
 
     atualizarSessao();
 
-    if (!window.SUPABUBBLE_CONNECT.supabaseAuthListenerStarted) {
-      window.SUPABUBBLE_CONNECT.supabaseAuthListenerStarted = true;
+    if (!NS.supabaseAuthListenerStarted) {
+      NS.supabaseAuthListenerStarted = true;
 
-      const authListener =
-        window.SUPABUBBLE_CONNECT.supabase.auth.onAuthStateChange(function() {
-          syncLegacyNamespace();
-          atualizarSessao();
-        });
+      const authListener = NS.supabase.auth.onAuthStateChange(function() {
+        syncLegacyNamespace();
+        notifyAllInstances();
+      });
 
       if (authListener && authListener.data && authListener.data.subscription) {
-        window.SUPABUBBLE_CONNECT.supabaseAuthSubscription =
-          authListener.data.subscription;
+        NS.supabaseAuthSubscription = authListener.data.subscription;
       }
     }
+  }
+
+  // Bootstrap do client acontece uma vez por instância / Project ID.
+  if (instance.data.started && instance.data.startedProjectId === PROJECT_ID) {
+    atualizarSessao();
+    return;
+  }
+
+  if (PROJECT_ID && ANON_KEY) {
+    instance.data.started = true;
+    instance.data.startedProjectId = PROJECT_ID;
   }
 
   if (window.supabase) {
@@ -315,43 +356,43 @@ function(instance, properties, context) {
 
   publishScriptStatus(false, "loading");
 
-  if (window.SUPABUBBLE_CONNECT.supabaseScriptLoading) {
-    window.SUPABUBBLE_CONNECT.supabaseScriptCallbacks =
-      window.SUPABUBBLE_CONNECT.supabaseScriptCallbacks || [];
-
-    window.SUPABUBBLE_CONNECT.supabaseScriptCallbacks.push(iniciarSupabase);
+  if (NS.supabaseScriptLoading) {
+    NS.supabaseScriptCallbacks = NS.supabaseScriptCallbacks || [];
+    NS.supabaseScriptCallbacks.push(iniciarSupabase);
     return;
   }
 
-  window.SUPABUBBLE_CONNECT.supabaseScriptLoading = true;
-  window.SUPABUBBLE_CONNECT.supabaseScriptCallbacks = [iniciarSupabase];
+  NS.supabaseScriptLoading = true;
+  NS.supabaseScriptCallbacks = [iniciarSupabase];
 
   var script = document.createElement("script");
   script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
   script.async = true;
 
   script.onload = function() {
-    window.SUPABUBBLE_CONNECT.supabaseScriptLoading = false;
+    NS.supabaseScriptLoading = false;
     publishScriptStatus(true, "loaded");
 
-    var callbacks = window.SUPABUBBLE_CONNECT.supabaseScriptCallbacks || [];
-    window.SUPABUBBLE_CONNECT.supabaseScriptCallbacks = [];
+    var callbacks = NS.supabaseScriptCallbacks || [];
+    NS.supabaseScriptCallbacks = [];
 
     callbacks.forEach(function(callback) {
-      callback();
+      try {
+        callback();
+      } catch(e) {}
     });
   };
 
   script.onerror = function() {
-    window.SUPABUBBLE_CONNECT.supabaseScriptLoading = false;
-    window.SUPABUBBLE_CONNECT.supabaseScriptCallbacks = [];
+    NS.supabaseScriptLoading = false;
+    NS.supabaseScriptCallbacks = [];
 
     publishScriptStatus(false, "error");
     instance.publishState("auth_status", "error");
     publishError("supabase_script_failed");
     publishLoggedOut();
 
-    triggerAuthEvents("auth_error", "supabase_script_failed");
+    triggerAuthEventsOnChange("auth_error", "error|supabase_script_failed");
   };
 
   document.head.appendChild(script);

@@ -1,58 +1,77 @@
-function(properties, context) {
+function(instance, properties, context) {
+  window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
+  window.APP = window.APP || {};
+
+  var showErrorPopup = properties.show_error_popup === true;
+
+  function reportError(message) {
+    console.error("[SupaBubble Connect] " + message);
+
+    try {
+      instance.publishState("error_message", message);
+    } catch(e) {}
+
+    if (showErrorPopup) alert(message);
+  }
 
   var tableName = properties.table_name;
   var matchColumn = properties.match_column;
   var matchValue = properties.match_value;
   var dataJson = properties.data_json;
-  var showErrorPopup = properties.show_error_popup === true;
 
-  function throwError(message) {
-    console.error(message);
+  if (!tableName) return reportError("Informe o nome da tabela.");
+  if (!matchColumn) return reportError("Informe a coluna de busca.");
 
-    if (showErrorPopup) {
-      throw new Error(message);
-    }
-
-    return;
+  if (matchValue === undefined || matchValue === null || String(matchValue) === "") {
+    return reportError("Informe o valor de busca.");
   }
 
-  if (!tableName) return throwError("Informe o nome da tabela.");
-  if (!matchColumn) return throwError("Informe a coluna de busca.");
-  if (!matchValue) return throwError("Informe o valor de busca.");
-  if (!dataJson) return throwError("Informe os dados em JSON.");
+  if (!dataJson) return reportError("Informe os dados em JSON.");
 
   var rowData;
 
   try {
     rowData = JSON.parse(dataJson);
   } catch (error) {
-    return throwError("JSON inválido: " + error.message);
+    return reportError("JSON inválido: " + error.message);
+  }
+
+  if (!rowData || typeof rowData !== "object" || Array.isArray(rowData)) {
+    return reportError("O JSON precisa ser um objeto. Exemplo: {\"nome\":\"João\"}");
   }
 
   var projectId = context.keys["Project ID"] || context.keys.project_id;
   var anonKey = context.keys["Anon Public Key"] || context.keys.anon_public_key;
 
-  if (!projectId) return throwError("Project ID não configurado.");
-  if (!anonKey) return throwError("Anon Public Key não configurada.");
+  if (!projectId) return reportError("Project ID não configurado nas keys do plugin.");
+  if (!anonKey) return reportError("Anon Public Key não configurada nas keys do plugin.");
 
-  if (!window.APP || !window.APP.supabase) {
-    return throwError("Supabase client não encontrado em window.APP.supabase.");
-  }
+  var supabase =
+    window.SUPABUBBLE_CONNECT.supabase ||
+    window.APP.supabase;
 
-  return window.APP.supabase.auth.getSession()
-    .then(function(sessionResult) {
+  function getAccessToken() {
+    if (!supabase || !supabase.auth) return Promise.resolve("");
 
+    return supabase.auth.getSession().then(function(sessionResult) {
       var session = sessionResult && sessionResult.data
         ? sessionResult.data.session
         : null;
 
-      var accessToken = session
-        ? session.access_token
-        : "";
+      return session && session.access_token ? session.access_token : "";
+    }).catch(function() {
+      return "";
+    });
+  }
 
-      if (!accessToken) {
-        return throwError("Usuário não está logado no Supabase.");
-      }
+  try {
+    instance.publishState("error_message", "");
+  } catch(e) {}
+
+  return getAccessToken()
+    .then(function(accessToken) {
+      var params = new URLSearchParams();
+      params.set(String(matchColumn), "eq." + String(matchValue));
 
       var url =
         "https://" +
@@ -60,48 +79,32 @@ function(properties, context) {
         ".supabase.co/rest/v1/" +
         encodeURIComponent(tableName) +
         "?" +
-        encodeURIComponent(matchColumn) +
-        "=eq." +
-        encodeURIComponent(matchValue);
+        params.toString();
 
       return fetch(url, {
         method: "PATCH",
         headers: {
           "apikey": anonKey,
-          "Authorization": "Bearer " + accessToken,
+          "Authorization": "Bearer " + (accessToken || anonKey),
           "Content-Type": "application/json",
           "Prefer": "return=minimal"
         },
         body: JSON.stringify(rowData)
       });
-
     })
     .then(function(response) {
-
-      if (!response) return;
-
       return response.text().then(function(responseText) {
-
         if (!response.ok) {
-
-          return throwError(
-            "Erro Supabase: " +
-            response.status +
-            " - " +
-            responseText
+          return reportError(
+            "Erro ao atualizar dados: " + response.status + " - " + responseText
           );
-
         }
-
-        console.log("Update executado com sucesso.");
-
       });
-
     })
     .catch(function(error) {
-
-      return throwError(error.message);
-
+      return reportError(
+        "Erro inesperado ao atualizar dados: " +
+        (error && error.message ? error.message : String(error))
+      );
     });
-
 }
