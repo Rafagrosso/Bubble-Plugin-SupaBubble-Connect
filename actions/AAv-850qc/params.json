@@ -1,13 +1,13 @@
 {
     "category": "data (things)",
-    "display": "Update User - Supabase",
+    "display": "Atualizar usuario (Supabase)",
     "fields": {
         "AAw": {
             "caption": "Nome",
             "editor": "DynamicValue",
             "name": "name",
             "optional": true,
-            "rank": 0,
+            "rank": 1,
             "value": "text"
         },
         "AAx": {
@@ -15,7 +15,7 @@
             "editor": "DynamicValue",
             "name": "phone",
             "optional": true,
-            "rank": 1,
+            "rank": 2,
             "value": "text"
         },
         "ABw": {
@@ -23,9 +23,38 @@
             "editor": "DynamicValue",
             "name": "profile_image_url",
             "optional": true,
-            "rank": 2,
+            "rank": 3,
+            "value": "text"
+        },
+        "AHe": {
+            "caption": "access_token",
+            "editor": "DynamicValue",
+            "name": "access_token",
+            "rank": 0,
             "value": "text"
         }
     },
-    "type": "client_side"
+    "return_value": {
+        "AHa": {
+            "caption": "sucess",
+            "name": "sucess",
+            "value": "boolean"
+        },
+        "AHb": {
+            "caption": "error",
+            "name": "error",
+            "value": "boolean"
+        },
+        "AHc": {
+            "caption": "status",
+            "name": "status",
+            "value": "number"
+        },
+        "AHd": {
+            "caption": "message",
+            "name": "message",
+            "value": "text"
+        }
+    },
+    "type": "server_side"
 }

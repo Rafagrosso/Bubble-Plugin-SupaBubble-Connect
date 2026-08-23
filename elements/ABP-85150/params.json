@@ -272,7 +272,7 @@
         "AEc": {
             "caption": "group_by_column_1",
             "editor": "DynamicValue",
-            "name": "group_by_column_1",
+            "name": "group_by_column_a",
             "optional": true,
             "rank": 43,
             "value": "text"
@@ -415,6 +415,71 @@
             "editor": "Label",
             "name": "filtro_avancado",
             "rank": 29
+        },
+        "AGS": {
+            "caption": "enabled_balance_summary",
+            "doc": "",
+            "editor": "Checkbox",
+            "name": "enabled_balance_summary",
+            "rank": 52
+        },
+        "AGT": {
+            "caption": "balance_type_column",
+            "doc": "coluna que identifica o tipo",
+            "editor": "DynamicValue",
+            "name": "balance_type_column",
+            "optional": true,
+            "rank": 53,
+            "value": "text"
+        },
+        "AGU": {
+            "caption": "balance_amount_column",
+            "doc": "coluna do valor",
+            "editor": "DynamicValue",
+            "name": "balance_amount_column",
+            "optional": true,
+            "rank": 54,
+            "value": "text"
+        },
+        "AGV": {
+            "caption": "balance_positive_value",
+            "doc": "valor tratado como entrada",
+            "editor": "DynamicValue",
+            "name": "balance_positive_value",
+            "optional": true,
+            "rank": 55,
+            "value": "text"
+        },
+        "AGW": {
+            "caption": "balance_negative_value",
+            "doc": "valor tratado como saída",
+            "editor": "DynamicValue",
+            "name": "balance_negative_value",
+            "optional": true,
+            "rank": 57,
+            "value": "text"
+        },
+        "AGX": {
+            "caption": "Usado para Calculo de Balanço",
+            "editor": "Label",
+            "name": "information_balance",
+            "rank": 51
+        },
+        "AGZ": {
+            "caption": "balance_all_rows",
+            "doc": "Se yes, soma todas as linhas filtradas, não só a página atual.",
+            "editor": "Checkbox",
+            "name": "balance_all_rows",
+            "rank": 57
+        },
+        "AGa": {
+            "caption": "balance_page_size",
+            "doc": " tamanho dos lotes internos. Recomendo 1000",
+            "editor": "DynamicValue",
+            "name": "balance_page_size",
+            "optional": true,
+            "rank": 58,
+            "value": "number"
         }
     },
     "icon": "ion-search",
@@ -653,6 +718,97 @@
                 "fn": "function(properties, context) {\n\n\n\n}"
             },
             "name": "debug_info",
+            "value": "text"
+        },
+        "AGO": {
+            "caption": "status",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "status",
+            "value": "number"
+        },
+        "AGP": {
+            "caption": "data",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "data",
+            "value": "text"
+        },
+        "AGQ": {
+            "caption": "error",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "error",
+            "value": "text"
+        },
+        "AGR": {
+            "caption": "error_type",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "error_type",
+            "value": "text"
+        },
+        "AGb": {
+            "caption": "balance_positive_sum",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "balance_positive_sum",
+            "value": "number"
+        },
+        "AGc": {
+            "caption": "balance_negative_sum",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "balance_negative_sum",
+            "value": "number"
+        },
+        "AGd": {
+            "caption": "balance_result",
+            "doc": " calculado como positivo menos negativo.",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "balance_result",
+            "value": "number"
+        },
+        "AGe": {
+            "caption": "balance_total_rows",
+            "doc": "quantidade de linhas consideradas no resumo.",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "balance_total_rows",
+            "value": "number"
+        },
+        "AGf": {
+            "caption": "grouped_by_1_json",
+            "doc": "",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "grouped_by_1_json",
+            "value": "text"
+        },
+        "AGg": {
+            "caption": "grouped_by_2_json",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "grouped_by_2_json",
+            "value": "text"
+        },
+        "AGh": {
+            "caption": "grouped_by_3_json",
+            "initialization_code": {
+                "fn": "function(properties, context) {\n\n\n\n}"
+            },
+            "name": "grouped_by_3_json",
             "value": "text"
         }
     }

@@ -1,6 +1,6 @@
 {
     "category": "data (things)",
-    "display": "Insert Row - Supabase (SS)",
+    "display": "Insert Row Server-Side",
     "fields": {
         "ACu": {
             "caption": "table_name",
@@ -18,30 +18,6 @@
             "rank": 1,
             "value": "text"
         },
-        "ACy": {
-            "caption": "project_id_input",
-            "editor": "DynamicValue",
-            "name": "project_id_input",
-            "optional": true,
-            "rank": 4,
-            "value": "text"
-        },
-        "ACz": {
-            "caption": "api_key_input",
-            "editor": "DynamicValue",
-            "name": "api_key_input",
-            "optional": true,
-            "rank": 5,
-            "value": "text"
-        },
-        "ADA": {
-            "caption": "access_token",
-            "editor": "DynamicValue",
-            "name": "access_token",
-            "optional": true,
-            "rank": 6,
-            "value": "text"
-        },
         "ADB": {
             "caption": "return_row",
             "default_val": false,
@@ -49,11 +25,35 @@
             "name": "return_row",
             "rank": 2
         },
-        "ADF": {
-            "caption": "Key's or ID's",
+        "AHl": {
+            "caption": "Keys - Access Token ou Service Role",
             "editor": "Label",
             "name": "key",
-            "rank": 3
+            "rank": 4
+        },
+        "AHm": {
+            "caption": "api_key_input",
+            "editor": "DynamicValue",
+            "name": "api_key_input",
+            "optional": true,
+            "rank": 6,
+            "value": "text"
+        },
+        "AHn": {
+            "caption": "access_token",
+            "doc": "",
+            "editor": "DynamicValue",
+            "name": "access_token",
+            "optional": true,
+            "rank": 5,
+            "value": "text"
+        },
+        "AHq": {
+            "caption": "Modo usuário: api_key_input = anon key access_token = token vindo do loader  Modo service role: api_key_input = service_role key access_token = vazio",
+            "doc": "",
+            "editor": "Label",
+            "name": "info",
+            "rank": 6
         }
     },
     "return_value": {
@@ -64,27 +64,32 @@
             "value": "boolean"
         },
         "ADD": {
-            "caption": "status",
-            "name": "status",
+            "caption": "error",
+            "name": "error",
             "rank": 1,
-            "value": "number"
-        },
-        "ADE": {
-            "caption": "data",
-            "name": "data",
-            "rank": 2,
             "value": "text"
         },
+        "ADE": {
+            "caption": "status",
+            "name": "status",
+            "rank": 2,
+            "value": "number"
+        },
         "AEM": {
-            "caption": "error_type",
-            "name": "error_type",
+            "caption": "message",
+            "name": "message",
             "rank": 3,
             "value": "text"
         },
         "AEN": {
-            "caption": "error",
-            "name": "error",
+            "caption": "data",
+            "name": "data",
             "rank": 4,
+            "value": "text"
+        },
+        "AHp": {
+            "caption": "error_type",
+            "name": "error_type",
             "value": "text"
         }
     },

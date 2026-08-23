@@ -1,0 +1,72 @@
+{
+    "category": "data (things)",
+    "display": "Insert Row Client-Side",
+    "fields": {
+        "AGi": {
+            "caption": "table_name",
+            "doc": "",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "AGj": {
+            "caption": "data_json",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "data_json",
+            "rank": 1,
+            "value": "text"
+        },
+        "AHK": {
+            "caption": "show_error_popup",
+            "default_val": false,
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 3
+        }
+    },
+    "return_value": {
+        "ADC": {
+            "caption": "success",
+            "name": "success",
+            "rank": 0,
+            "value": "boolean"
+        },
+        "ADD": {
+            "caption": "status",
+            "name": "status",
+            "rank": 1,
+            "value": "number"
+        },
+        "ADE": {
+            "caption": "data",
+            "name": "data",
+            "rank": 2,
+            "value": "text"
+        },
+        "AEM": {
+            "caption": "error_type",
+            "name": "error_type",
+            "rank": 3,
+            "value": "text"
+        },
+        "AEN": {
+            "caption": "error",
+            "name": "error",
+            "rank": 4,
+            "value": "text"
+        },
+        "AGJ": {
+            "caption": "alert_message",
+            "name": "alert_message",
+            "value": "text"
+        },
+        "AGK": {
+            "caption": "should_alert",
+            "name": "should_alert",
+            "value": "boolean"
+        }
+    },
+    "type": "client_side_both"
+}

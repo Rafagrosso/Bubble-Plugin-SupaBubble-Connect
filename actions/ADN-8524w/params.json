@@ -1,6 +1,6 @@
 {
     "category": "data (things)",
-    "display": "Update Row - Supabase (SS)",
+    "display": "Update Row Server-Side",
     "fields": {
         "ADG": {
             "caption": "table_name",
@@ -19,19 +19,18 @@
             "value": "text"
         },
         "ADI": {
-            "caption": "project_id_input",
-            "editor": "DynamicValue",
-            "name": "project_id_input",
+            "caption": "Modo usuário: api_key_input = anon key access_token = token vindo do loader  Modo service role: api_key_input = service_role key access_token = vazio",
+            "editor": "Label",
+            "name": "info",
             "optional": true,
-            "rank": 6,
-            "value": "text"
+            "rank": 8
         },
         "ADJ": {
             "caption": "api_key_input",
             "editor": "DynamicValue",
             "name": "api_key_input",
             "optional": true,
-            "rank": 7,
+            "rank": 6,
             "value": "text"
         },
         "ADK": {
@@ -39,7 +38,7 @@
             "editor": "DynamicValue",
             "name": "access_token",
             "optional": true,
-            "rank": 8,
+            "rank": 7,
             "value": "text"
         },
         "ADL": {
@@ -50,7 +49,7 @@
             "rank": 4
         },
         "ADM": {
-            "caption": "Key's or ID's",
+            "caption": "Keys - Access Token ou Service Role",
             "editor": "Label",
             "name": "key",
             "rank": 5
@@ -78,27 +77,32 @@
             "value": "boolean"
         },
         "ADD": {
-            "caption": "status",
-            "name": "status",
-            "rank": 1,
-            "value": "number"
-        },
-        "ADE": {
-            "caption": "data",
-            "name": "data",
-            "rank": 2,
-            "value": "text"
-        },
-        "AEO": {
             "caption": "error",
             "name": "error",
+            "rank": 1,
+            "value": "text"
+        },
+        "ADE": {
+            "caption": "status",
+            "name": "status",
+            "rank": 2,
+            "value": "number"
+        },
+        "AEO": {
+            "caption": "message",
+            "name": "message",
             "rank": 3,
             "value": "text"
         },
         "AEP": {
+            "caption": "data",
+            "name": "data",
+            "rank": 4,
+            "value": "text"
+        },
+        "AHr": {
             "caption": "error_type",
             "name": "error_type",
-            "rank": 4,
             "value": "text"
         }
     },

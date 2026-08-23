@@ -1,153 +1,328 @@
-async function(properties, context) {
-  const tableName = properties.table_name;
-  const matchColumn = properties.match_column;
-  const matchValue = properties.match_value;
+function(properties, context) {
+  return (async function() {
+    const tableName = properties.table_name;
+    const matchColumn = properties.match_column;
+    const matchValue = properties.match_value;
 
-  const projectIdInput = properties.project_id_input;
-  const apiKeyInput = properties.api_key_input;
-  const accessTokenInput = properties.access_token;
+    const apiKeyInput = properties.api_key_input;
+    const accessTokenInput = properties.access_token;
 
-  const returnRow = properties.return_row === true;
+    const returnRow = properties.return_row === true;
 
-  function fail(errorType, message, status) {
-    console.error(errorType + ": " + message);
+    function isBlank(value) {
+      return value === undefined || value === null || String(value).trim() === "";
+    }
 
-    return {
-      success: false,
-      status: status || 0,
-      data: "",
-      error: message,
-      error_type: errorType
-    };
-  }
+    function fail(errorType, message, status) {
+      return {
+        success: false,
+        error: true,
+        status: status || 0,
+        message: message,
+        data: "",
+        error_type: errorType
+      };
+    }
 
-  if (!tableName) {
-    return fail("plugin_input", "Informe o nome da tabela.", 400);
-  }
+    function success(status, data) {
+      return {
+        success: true,
+        error: false,
+        status: status || 200,
+        message: "Registro deletado com sucesso.",
+        data: data || "",
+        error_type: ""
+      };
+    }
 
-  if (!matchColumn) {
-    return fail("plugin_input", "Informe a coluna de busca.", 400);
-  }
-
-  if (
-    matchValue === undefined ||
-    matchValue === null ||
-    matchValue === ""
-  ) {
-    return fail("plugin_input", "Informe o valor de busca.", 400);
-  }
-
-  const pluginProjectId =
-    context.keys["Project ID"] ||
-    context.keys.project_id;
-
-  const pluginAnonKey =
-    context.keys["Anon Public Key"] ||
-    context.keys.anon_public_key;
-
-  const projectId = projectIdInput || pluginProjectId;
-  const apiKey = apiKeyInput || pluginAnonKey;
-
-  if (!projectId) {
-    return fail(
-      "plugin_key",
-      "Project ID não informado e não configurado nas keys do plugin.",
-      400
-    );
-  }
-
-  if (!apiKey) {
-    return fail(
-      "plugin_key",
-      "API Key não informada e Anon Public Key não configurada no plugin.",
-      400
-    );
-  }
-
-  const bearerToken = accessTokenInput || apiKey;
-
-  const params = new URLSearchParams();
-  params.set(matchColumn, "eq." + matchValue);
-
-  const url =
-    "https://" +
-    projectId +
-    ".supabase.co/rest/v1/" +
-    encodeURIComponent(tableName) +
-    "?" +
-    params.toString();
-
-  let response;
-  let responseText = "";
-
-  try {
-    response = await fetch(url, {
-      method: "DELETE",
-      headers: {
-        "apikey": apiKey,
-        "Authorization": "Bearer " + bearerToken,
-        "Content-Type": "application/json",
-        "Prefer": returnRow ? "return=representation" : "return=minimal"
+    function firstPresent(values) {
+      for (let i = 0; i < values.length; i++) {
+        if (!isBlank(values[i])) {
+          return String(values[i]).trim();
+        }
       }
-    });
 
-    responseText = await response.text();
-  } catch (error) {
-    return fail(
-      "network_or_fetch",
-      "Erro ao conectar com o Supabase: " + error.message,
-      0
+      return "";
+    }
+
+    function getPluginKey(names) {
+      for (let i = 0; i < names.length; i++) {
+        if (context.keys && !isBlank(context.keys[names[i]])) {
+          return String(context.keys[names[i]]).trim();
+        }
+      }
+
+      return "";
+    }
+
+    function normalizeAuthToken(value) {
+      if (isBlank(value)) return "";
+      return String(value).trim().replace(/^Bearer\s+/i, "").trim();
+    }
+
+    function isJwt(value) {
+      const token = normalizeAuthToken(value);
+      const parts = token.split(".");
+
+      return (
+        parts.length === 3 &&
+        !isBlank(parts[0]) &&
+        !isBlank(parts[1]) &&
+        !isBlank(parts[2])
+      );
+    }
+
+    function decodeJwtPayload(value) {
+      const token = normalizeAuthToken(value);
+      const parts = token.split(".");
+
+      if (parts.length !== 3) return {};
+
+      try {
+        let base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+
+        while (base64.length % 4) {
+          base64 += "=";
+        }
+
+        return JSON.parse(Buffer.from(base64, "base64").toString("utf8"));
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function getJwtRole(value) {
+      const payload = decodeJwtPayload(value);
+      return payload.role || "";
+    }
+
+    function validateIdentifier(name) {
+      return /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(String(name || "").trim());
+    }
+
+    function getSupabaseErrorType(status, parsedError) {
+      if (parsedError && parsedError.code === "42501") return "rls_or_permission_error";
+      if (status === 400) return "table_filter_or_query_error";
+      if (status === 401) return "auth_error";
+      if (status === 403) return "rls_or_permission_error";
+      if (status === 404) return "table_not_found";
+      if (parsedError && parsedError.code) return "supabase_" + parsedError.code;
+
+      return "supabase_error";
+    }
+
+    function getSupabaseErrorMessage(responseText) {
+      if (!responseText) return "Erro desconhecido retornado pelo Supabase.";
+
+      try {
+        const parsedError = JSON.parse(responseText);
+        const parts = [];
+
+        if (parsedError.message) parts.push("mensagem: " + parsedError.message);
+        if (parsedError.details) parts.push("detalhes: " + parsedError.details);
+        if (parsedError.hint) parts.push("dica: " + parsedError.hint);
+        if (parsedError.code) parts.push("codigo: " + parsedError.code);
+
+        return parts.length ? parts.join(" | ") : responseText;
+      } catch (error) {
+        return responseText;
+      }
+    }
+
+    if (isBlank(tableName)) {
+      return fail("plugin_input", "Informe o nome da tabela.", 400);
+    }
+
+    if (!validateIdentifier(tableName)) {
+      return fail(
+        "table_name_invalid",
+        "Nome da tabela inválido. Use apenas letras, números e underline.",
+        400
+      );
+    }
+
+    if (isBlank(matchColumn)) {
+      return fail("plugin_input", "Informe a coluna de busca.", 400);
+    }
+
+    if (!validateIdentifier(matchColumn)) {
+      return fail(
+        "match_column_invalid",
+        "Coluna de busca inválida. Use apenas letras, números e underline.",
+        400
+      );
+    }
+
+    if (isBlank(matchValue)) {
+      return fail("plugin_input", "Informe o valor de busca.", 400);
+    }
+
+    const projectId = getPluginKey([
+      "Project ID",
+      "Project ID - dev.",
+      "project_id",
+      "Supabase Project ID",
+      "supabase_project_id"
+    ]);
+
+    const pluginApiKey = getPluginKey([
+      "Service Role Key",
+      "Service Role Key - dev.",
+      "service_role_key",
+      "Supabase Service Role Key",
+      "supabase_service_role_key",
+      "Anon Public Key",
+      "Anon Public Key - dev.",
+      "anon_public_key",
+      "Anon Key",
+      "anon_key",
+      "Supabase Anon Public Key"
+    ]);
+
+    const apiKey = normalizeAuthToken(
+      firstPresent([
+        apiKeyInput,
+        pluginApiKey
+      ])
     );
-  }
 
-  if (!response.ok) {
-    let errorType = "supabase_error";
-    let errorMessage = responseText;
+    const accessToken = normalizeAuthToken(accessTokenInput);
+
+    if (isBlank(projectId)) {
+      return fail(
+        "plugin_key",
+        "Project ID não configurado nas Additional Keys do plugin.",
+        400
+      );
+    }
+
+    if (isBlank(apiKey)) {
+      return fail(
+        "plugin_key",
+        "API Key não informada. Use anon key ou service_role key no api_key_input ou nas Additional Keys.",
+        400
+      );
+    }
+
+    if (!isJwt(apiKey)) {
+      return fail(
+        "api_key_invalid",
+        "API Key inválida. Use uma anon key ou service_role key válida do Supabase.",
+        401
+      );
+    }
+
+    const apiKeyRole = getJwtRole(apiKey);
+
+    if (apiKeyRole !== "anon" && apiKeyRole !== "service_role") {
+      return fail(
+        "api_key_role_invalid",
+        "A API Key precisa ser anon ou service_role.",
+        403
+      );
+    }
+
+    let bearerToken = "";
+    let authMode = "";
+
+    if (!isBlank(accessToken)) {
+      if (!isJwt(accessToken)) {
+        return fail(
+          "access_token_invalid",
+          "Access Token informado não é um JWT válido.",
+          401
+        );
+      }
+
+      const accessTokenRole = getJwtRole(accessToken);
+
+      if (accessTokenRole !== "authenticated") {
+        return fail(
+          "access_token_role_invalid",
+          "O Access Token precisa ser de usuário autenticado. Para modo admin, deixe access_token vazio e use service_role no api_key_input.",
+          403
+        );
+      }
+
+      bearerToken = accessToken;
+      authMode = "authenticated_user";
+    } else {
+      if (apiKeyRole !== "service_role") {
+        return fail(
+          "auth_token_missing",
+          "Access Token não informado. Para operar como usuário, envie o access_token vindo do loader. Para operar como admin, use service_role no api_key_input.",
+          401
+        );
+      }
+
+      bearerToken = apiKey;
+      authMode = "service_role";
+    }
+
+    const params = new URLSearchParams();
+    params.set(String(matchColumn).trim(), "eq." + String(matchValue));
+
+    const url =
+      "https://" +
+      projectId +
+      ".supabase.co/rest/v1/" +
+      encodeURIComponent(String(tableName).trim()) +
+      "?" +
+      params.toString();
+
+    let response;
+    let responseText = "";
 
     try {
-      const parsedError = JSON.parse(responseText);
+      response = await fetch(url, {
+        method: "DELETE",
+        headers: {
+          "apikey": apiKey,
+          "Authorization": "Bearer " + bearerToken,
+          "Content-Type": "application/json",
+          "Prefer": returnRow ? "return=representation" : "return=minimal"
+        }
+      });
 
-      if (parsedError.code) {
-        errorType = "supabase_" + parsedError.code;
+      responseText = await response.text();
+    } catch (error) {
+      return fail(
+        "network_or_fetch",
+        "Erro ao conectar com o Supabase: " + (error.message || String(error)),
+        0
+      );
+    }
+
+    if (!response.ok) {
+      let parsedError = null;
+
+      try {
+        parsedError = responseText ? JSON.parse(responseText) : null;
+      } catch (error) {
+        parsedError = null;
       }
 
-      errorMessage =
-        parsedError.message ||
-        parsedError.details ||
-        parsedError.hint ||
-        responseText;
-    } catch (error) {
-      errorMessage = responseText || "Erro desconhecido retornado pelo Supabase.";
+      const errorType = getSupabaseErrorType(response.status, parsedError);
+      const errorMessage = getSupabaseErrorMessage(responseText);
+
+      return fail(
+        errorType,
+        "Erro Supabase " +
+          response.status +
+          " ao deletar de '" +
+          tableName +
+          "': " +
+          errorMessage,
+        response.status
+      );
     }
 
-    if (response.status === 400) {
-      errorType = "table_filter_or_query_error";
-    }
-
-    if (response.status === 401) {
-      errorType = "auth_error";
-    }
-
-    if (response.status === 403) {
-      errorType = "rls_or_permission_error";
-    }
-
-    if (response.status === 404) {
-      errorType = "table_not_found";
-    }
-
-    return fail(
-      errorType,
-      "Erro Supabase: " + response.status + " - " + errorMessage,
-      response.status
+    return success(
+      response.status,
+      JSON.stringify({
+        auth_mode: authMode,
+        result: returnRow && responseText ? JSON.parse(responseText) : null
+      })
     );
-  }
-
-  return {
-    success: true,
-    status: response.status,
-    data: returnRow ? responseText : "",
-    error: "",
-    error_type: ""
-  };
+  })();
 }

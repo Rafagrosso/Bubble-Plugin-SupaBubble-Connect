@@ -1,6 +1,6 @@
 {
     "category": "data (things)",
-    "display": "Sign-up - Supabase",
+    "display": "Cadastrar usuario (Supabase)",
     "fields": {
         "AAn": {
             "caption": "E-mail",
@@ -24,7 +24,7 @@
             "doc": "Quando marcado, redireciona o usuário para a URL informada.",
             "editor": "Checkbox",
             "name": "redirect_after_signup",
-            "rank": 4
+            "rank": 6
         },
         "AAr": {
             "caption": "URL",
@@ -32,7 +32,7 @@
             "editor": "DynamicValue",
             "name": "redirect_url",
             "optional": true,
-            "rank": 5,
+            "rank": 7,
             "value": "text"
         },
         "AAt": {
@@ -52,5 +52,32 @@
             "value": "text"
         }
     },
-    "type": "client_side"
+    "return_value": {
+        "AHQ": {
+            "caption": "success",
+            "name": "success",
+            "value": "boolean"
+        },
+        "AHT": {
+            "caption": "message",
+            "name": "message",
+            "value": "text"
+        },
+        "AHU": {
+            "caption": "data",
+            "name": "data",
+            "value": "text"
+        },
+        "AIM": {
+            "caption": "error",
+            "name": "error",
+            "value": "boolean"
+        },
+        "AIN": {
+            "caption": "status",
+            "name": "status",
+            "value": "number"
+        }
+    },
+    "type": "server_side"
 }

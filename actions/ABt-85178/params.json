@@ -1,13 +1,21 @@
 {
     "category": "data (things)",
-    "display": "Sign-up with Google - Supabase",
+    "display": "OAuth Cadastrar usuario (Supabase)",
     "fields": {
         "ABu": {
             "caption": "Redirect URL",
             "editor": "DynamicValue",
             "name": "redirect_url",
-            "rank": 0,
+            "rank": 1,
             "value": "text"
+        },
+        "AHh": {
+            "caption": "provider",
+            "default_val": "google",
+            "editor": "Dropdown",
+            "name": "provider",
+            "options": "google,github,azure,facebook,discord,linkedin,gitlab,bitbucket,apple,spotify,slack,twitch,twitter",
+            "rank": 0
         }
     },
     "type": "client_side"

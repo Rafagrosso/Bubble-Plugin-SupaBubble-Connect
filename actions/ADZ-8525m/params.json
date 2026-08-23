@@ -1,6 +1,6 @@
 {
     "category": "data (things)",
-    "display": "Delete Row - Supabase (SS)",
+    "display": "Delete Row Server-Side",
     "fields": {
         "ADQ": {
             "caption": "table_name",
@@ -8,14 +8,6 @@
             "editor": "DynamicValue",
             "name": "table_name",
             "rank": 0,
-            "value": "text"
-        },
-        "ADS": {
-            "caption": "project_id_input",
-            "editor": "DynamicValue",
-            "name": "project_id_input",
-            "optional": true,
-            "rank": 5,
             "value": "text"
         },
         "ADT": {
@@ -44,7 +36,7 @@
             "rank": 3
         },
         "ADW": {
-            "caption": "Key's or ID's",
+            "caption": "Keys - Access token ou Service Role",
             "editor": "Label",
             "name": "key",
             "rank": 4
@@ -62,6 +54,13 @@
             "name": "match_value",
             "rank": 2,
             "value": "text"
+        },
+        "AHt": {
+            "caption": "infoModo usuário: api_key_input = anon key access_token = token vindo do loader  Modo service role: api_key_input = service_role key access_token = vazio",
+            "doc": "",
+            "editor": "Label",
+            "name": "info",
+            "rank": 7
         }
     },
     "return_value": {
@@ -72,27 +71,32 @@
             "value": "boolean"
         },
         "ADD": {
-            "caption": "status",
-            "name": "status",
-            "rank": 1,
-            "value": "number"
-        },
-        "ADE": {
-            "caption": "data",
-            "name": "data",
-            "rank": 2,
-            "value": "text"
-        },
-        "AES": {
             "caption": "error",
             "name": "error",
+            "rank": 1,
+            "value": "text"
+        },
+        "ADE": {
+            "caption": "status",
+            "name": "status",
+            "rank": 2,
+            "value": "number"
+        },
+        "AES": {
+            "caption": "message",
+            "name": "message",
             "rank": 3,
             "value": "text"
         },
         "AET": {
+            "caption": "data",
+            "name": "data",
+            "rank": 4,
+            "value": "text"
+        },
+        "AHs": {
             "caption": "error_type",
             "name": "error_type",
-            "rank": 4,
             "value": "text"
         }
     },

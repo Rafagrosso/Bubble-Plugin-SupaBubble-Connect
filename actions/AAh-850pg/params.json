@@ -1,6 +1,6 @@
 {
     "category": "data (things)",
-    "display": "Login - Supabase",
+    "display": "Login (Supabase)",
     "fields": {
         "AAi": {
             "caption": "E-mail",
@@ -42,7 +42,37 @@
             "editor": "Checkbox",
             "name": "require_confirmed_email",
             "rank": 2
+        },
+        "AHZ": {
+            "caption": "show_error_popup",
+            "default_val": false,
+            "doc": "",
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 5
         }
     },
-    "type": "client_side"
+    "return_value": {
+        "AHV": {
+            "caption": "sucess",
+            "name": "sucess",
+            "value": "boolean"
+        },
+        "AHW": {
+            "caption": "error",
+            "name": "error",
+            "value": "boolean"
+        },
+        "AHX": {
+            "caption": "status",
+            "name": "status",
+            "value": "text"
+        },
+        "AHY": {
+            "caption": "message",
+            "name": "message",
+            "value": "text"
+        }
+    },
+    "type": "client_side_both"
 }

@@ -1,15 +1,32 @@
 {
     "category": "data (things)",
-    "display": "Login with Google - Supabase",
+    "display": "OAuth Login (Supabase)",
     "fields": {
         "ABs": {
             "caption": "redirect_url",
             "editor": "DynamicValue",
             "name": "redirect_url",
             "optional": true,
-            "rank": 0,
+            "rank": 1,
             "value": "text"
+        },
+        "AHf": {
+            "caption": "provider",
+            "default_val": "google",
+            "doc": "",
+            "editor": "Dropdown",
+            "name": "provider",
+            "options": "google,github,azure,facebook,discord,linkedin,gitlab,bitbucket,apple,spotify,slack,twitch,twitter",
+            "rank": 0
+        },
+        "AHg": {
+            "caption": "show_error_popup",
+            "default_val": false,
+            "doc": "",
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 2
         }
     },
-    "type": "client_side"
+    "type": "client_side_both"
 }

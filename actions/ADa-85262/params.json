@@ -1,6 +1,6 @@
 {
     "category": "data (things)",
-    "display": "Get Many Row - Supabase (SS)",
+    "display": "Get Rows Server-Side",
     "fields": {
         "ADb": {
             "caption": "table_name",
@@ -99,14 +99,6 @@
             "name": "key",
             "rank": 11
         },
-        "ADn": {
-            "caption": "project_id_input",
-            "editor": "DynamicValue",
-            "name": "project_id_input",
-            "optional": true,
-            "rank": 12,
-            "value": "text"
-        },
         "ADo": {
             "caption": "api_key_input",
             "editor": "DynamicValue",
@@ -122,6 +114,12 @@
             "optional": true,
             "rank": 14,
             "value": "text"
+        },
+        "AHu": {
+            "caption": "Modo usuário: api_key_input = anon key access_token = token vindo do loader  Modo service role: api_key_input = service_role key access_token = vazio",
+            "editor": "Label",
+            "name": "info",
+            "rank": 14
         }
     },
     "return_value": {
@@ -132,16 +130,17 @@
             "value": "boolean"
         },
         "ADr": {
-            "caption": "status",
-            "name": "status",
+            "caption": "error",
+            "name": "error",
             "rank": 1,
-            "value": "number"
+            "value": "text"
         },
         "ADs": {
-            "caption": "data",
-            "name": "data",
+            "caption": "status",
+            "is_list": false,
+            "name": "status",
             "rank": 2,
-            "value": "text"
+            "value": "number"
         },
         "ADt": {
             "caption": "count",
@@ -150,15 +149,21 @@
             "value": "number"
         },
         "AEQ": {
-            "caption": "error",
-            "name": "error",
+            "caption": "message",
+            "name": "message",
             "rank": 4,
             "value": "text"
         },
         "AER": {
+            "caption": "data",
+            "is_list": true,
+            "name": "data",
+            "rank": 5,
+            "value": "text"
+        },
+        "AHv": {
             "caption": "error_type",
             "name": "error_type",
-            "rank": 5,
             "value": "text"
         }
     },

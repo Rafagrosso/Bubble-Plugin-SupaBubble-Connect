@@ -1,0 +1,76 @@
+{
+    "category": "data (things)",
+    "display": "Update Row Client-Side",
+    "fields": {
+        "AGr": {
+            "caption": "table_name",
+            "doc": "Nome da tabela",
+            "editor": "DynamicValue",
+            "name": "table_name",
+            "rank": 0,
+            "value": "text"
+        },
+        "AGs": {
+            "caption": "data_json",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "data_json",
+            "rank": 3,
+            "value": "text"
+        },
+        "AGy": {
+            "caption": "match_column",
+            "editor": "DynamicValue",
+            "name": "match_column",
+            "rank": 1,
+            "value": "text"
+        },
+        "AGz": {
+            "caption": "match_value",
+            "editor": "DynamicValue",
+            "name": "match_value",
+            "rank": 2,
+            "value": "text"
+        },
+        "AHL": {
+            "caption": "show_error_alert",
+            "default_val": false,
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 5
+        }
+    },
+    "return_value": {
+        "ADC": {
+            "caption": "success",
+            "name": "success",
+            "rank": 0,
+            "value": "boolean"
+        },
+        "ADD": {
+            "caption": "status",
+            "name": "status",
+            "rank": 1,
+            "value": "number"
+        },
+        "ADE": {
+            "caption": "data",
+            "name": "data",
+            "rank": 2,
+            "value": "text"
+        },
+        "AEO": {
+            "caption": "error",
+            "name": "error",
+            "rank": 3,
+            "value": "text"
+        },
+        "AEP": {
+            "caption": "error_type",
+            "name": "error_type",
+            "rank": 4,
+            "value": "text"
+        }
+    },
+    "type": "client_side_web"
+}

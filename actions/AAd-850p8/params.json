@@ -1,6 +1,6 @@
 {
     "category": "data (things)",
-    "display": "Logout - Supabase",
+    "display": "Logout (Supabase)",
     "fields": {
         "AAe": {
             "caption": "Habilitar redirecionamento",
@@ -8,7 +8,7 @@
             "doc": "Quando marcado, redireciona o usuário para a URL informada caso ele não esteja autenticado.",
             "editor": "Checkbox",
             "name": "checkbox",
-            "rank": 0
+            "rank": 1
         },
         "AAg": {
             "caption": "URL",
@@ -16,9 +16,16 @@
             "editor": "DynamicValue",
             "name": "input",
             "optional": true,
-            "rank": 1,
+            "rank": 2,
             "value": "text"
+        },
+        "AHO": {
+            "caption": "show_error_popup",
+            "default_val": false,
+            "editor": "Checkbox",
+            "name": "show_error_popup",
+            "rank": 0
         }
     },
-    "type": "client_side"
+    "type": "client_side_both"
 }

@@ -1,21 +1,85 @@
 function(properties, context) {
-  window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
-  window.APP = window.APP || {};
+  var showErrorPopup = properties.show_error_popup === true;
 
-  var supabase =
-    window.SUPABUBBLE_CONNECT.supabase ||
-    window.APP.supabase;
+  function showError(message) {
+    console.error(message);
 
-  if (!supabase) {
-    alert("Supabase não foi inicializado.");
-    return;
+    if (showErrorPopup) {
+      alert(message);
+    }
+
+    return null;
   }
 
-  var name = properties.name;
-  var phone = properties.phone;
-  var profileImageUrl = properties.profile_image_url;
+  function loadScript(src) {
+    return new Promise(function(resolve, reject) {
+      if (window.supabase) {
+        resolve();
+        return;
+      }
 
-  var userData = {};
+      var existingScript = document.querySelector('script[src="' + src + '"]');
+
+      if (existingScript) {
+        existingScript.onload = resolve;
+        existingScript.onerror = reject;
+        return;
+      }
+
+      var script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  function initSupabaseIfNeeded() {
+    window.SUPABUBBLE_CONNECT = window.SUPABUBBLE_CONNECT || {};
+    window.APP = window.APP || {};
+
+    if (window.SUPABUBBLE_CONNECT.supabase) {
+      window.APP.supabase = window.SUPABUBBLE_CONNECT.supabase;
+      return Promise.resolve(window.SUPABUBBLE_CONNECT.supabase);
+    }
+
+    if (window.APP.supabase) {
+      window.SUPABUBBLE_CONNECT.supabase = window.APP.supabase;
+      return Promise.resolve(window.APP.supabase);
+    }
+
+    var projectId =
+      context.keys["Project ID"] ||
+      context.keys.project_id;
+
+    var anonKey =
+      context.keys["Anon Public Key"] ||
+      context.keys.anon_public_key;
+
+    if (!projectId) {
+      return Promise.reject(new Error("Project ID não configurado."));
+    }
+
+    if (!anonKey) {
+      return Promise.reject(new Error("Anon Public Key não configurada."));
+    }
+
+    var supabaseUrl = "https://" + projectId + ".supabase.co";
+
+    return loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2")
+      .then(function() {
+        if (!window.supabase) {
+          throw new Error("Biblioteca Supabase não carregada.");
+        }
+
+        var client = window.supabase.createClient(supabaseUrl, anonKey);
+
+        window.APP.supabase = client;
+        window.SUPABUBBLE_CONNECT.supabase = client;
+
+        return client;
+      });
+  }
 
   function normalizeUrl(url) {
     if (!url) return "";
@@ -29,7 +93,11 @@ function(properties, context) {
     return url;
   }
 
-  profileImageUrl = normalizeUrl(profileImageUrl);
+  var name = properties.name;
+  var phone = properties.phone;
+  var profileImageUrl = normalizeUrl(properties.profile_image_url);
+
+  var userData = {};
 
   if (name) {
     userData.name = name;
@@ -52,20 +120,39 @@ function(properties, context) {
   }
 
   if (Object.keys(userData).length === 0) {
-    return;
+    return showError("Nenhum dado informado para atualizar.");
   }
 
-  return supabase.auth.updateUser({
-    data: userData
-  }).then(function(result) {
-    if (result.error) {
-      alert("Erro ao atualizar dados do usuário: " + result.error.message);
-      return;
-    }
+  return initSupabaseIfNeeded()
+    .then(function(supabase) {
+      return supabase.auth.getSession()
+        .then(function(sessionResult) {
+          if (
+            sessionResult.error ||
+            !sessionResult.data ||
+            !sessionResult.data.session ||
+            !sessionResult.data.session.user
+          ) {
+            return showError("Usuário não está logado.");
+          }
 
-    console.log("Dados do usuário atualizados com sucesso.");
-  }).catch(function(error) {
-    alert("Erro inesperado ao atualizar dados do usuário.");
-    console.error(error);
-  });
+          return supabase.auth.updateUser({
+            data: userData
+          });
+        });
+    })
+    .then(function(result) {
+      if (!result) return null;
+
+      if (result.error) {
+        return showError("Erro ao atualizar dados do usuário: " + result.error.message);
+      }
+
+      console.log("Dados do usuário atualizados com sucesso.");
+
+      return result.data;
+    })
+    .catch(function(error) {
+      return showError("Erro inesperado ao atualizar dados do usuário: " + error.message);
+    });
 }
